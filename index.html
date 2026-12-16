@@ -64,7 +64,8 @@
       cursor: grabbing;
     }
 
-    #scene2-canvas.hovering-photo {
+    #scene2-canvas.hovering-photo,
+    #scene2-canvas.intro-clickable {
       cursor: pointer;
     }
 
@@ -348,6 +349,89 @@
     }
 
     /* ==========================================================================
+       3.5. INTRO CLUSTER NOTE BUTTON ("Bấm vô đây nè An")
+       ========================================================================== */
+    .intro-tap-btn {
+      position: fixed;
+      left: 50%;
+      top: calc(50% + 122px);
+      transform: translate(-50%, 16px) scale(0.88);
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 224, 240, 0.85);
+      background: linear-gradient(135deg, rgba(255, 118, 172, 0.28) 0%, rgba(255, 168, 206, 0.36) 50%, rgba(215, 110, 185, 0.32) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff6fa;
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(0.98rem, 2.5vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow:
+        0 0 28px rgba(255, 105, 175, 0.52),
+        0 8px 26px rgba(0, 0, 0, 0.45),
+        inset 0 1px 10px rgba(255, 255, 255, 0.42);
+      text-shadow: 0 0 12px rgba(255, 140, 195, 0.95);
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition:
+        opacity 0.65s ease,
+        transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.25s ease;
+    }
+
+    .intro-tap-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: skewX(-24deg);
+      animation: btnShine 2.9s ease-in-out infinite;
+    }
+
+    .intro-tap-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+      animation: introBtnFloat 2.4s ease-in-out 0.65s infinite;
+    }
+
+    .intro-tap-btn:hover {
+      box-shadow:
+        0 0 38px rgba(255, 120, 185, 0.78),
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        inset 0 1px 14px rgba(255, 255, 255, 0.62);
+      background: linear-gradient(135deg, rgba(255, 118, 172, 0.44) 0%, rgba(255, 172, 212, 0.52) 50%, rgba(225, 115, 192, 0.46) 100%);
+    }
+
+    .intro-tap-btn:active {
+      transform: translate(-50%, 2px) scale(0.95) !important;
+    }
+
+    .intro-tap-spark {
+      display: inline-block;
+      color: #ffe394;
+      text-shadow: 0 0 10px rgba(255, 224, 130, 0.95);
+      animation: iconWiggle 1.7s ease-in-out infinite;
+    }
+
+    @keyframes introBtnFloat {
+      0%, 100% { transform: translate(-50%, 0) scale(1); }
+      50% { transform: translate(-50%, -6px) scale(1.03); }
+    }
+
+    /* ==========================================================================
        4. SCENE 2: CAKE HEADING + GIRL PHOTO & CUTE BLOW CANDLE BUTTON
        ========================================================================== */
     .cake-ui-layer {
@@ -359,7 +443,8 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 50px 20px 26px;
+      /* Kéo dòng chữ & ảnh cô gái xuống 1 xíu + chừa đủ khoảng trống trên cùng cho chiếc nón */
+      padding: 96px 20px 22px;
     }
 
     .birthday-heading {
@@ -427,7 +512,7 @@
       width: 82px;
       height: 82px;
       flex-shrink: 0;
-      margin-top: 12px;
+      margin-top: 8px;
     }
 
     .birthday-girl-photo {
@@ -450,12 +535,13 @@
       display: block;
     }
 
+    /* Đẩy chiếc nón lên nằm sát ngay mép trên khung ảnh: không hở khoảng trống và không che trán/mặt */
     .birthday-hat-wrap {
       position: absolute;
-      top: -66px;
+      top: -84px;
       left: 50%;
-      width: 73px;
-      height: 98px;
+      width: 70px;
+      height: 94px;
       transform: translateX(-50%) rotate(4deg);
       transform-origin: bottom center;
       filter: drop-shadow(0 5px 8px rgba(130, 42, 76, 0.32));
@@ -652,7 +738,6 @@
         0 26px 70px rgba(32, 8, 22, 0.5),
         0 0 42px rgba(255, 165, 205, 0.45),
         inset 0 0 0 1px rgba(255, 255, 255, 0.9);
-      /* Máy tính: to hơn bánh kem một chút, gọn gàng ở giữa */
       max-width: min(490px, 64vw);
       max-height: 76vh;
       display: flex;
@@ -992,32 +1077,36 @@
         font-size: 24px;
       }
 
+      .intro-tap-btn {
+        top: calc(50% + 104px);
+        padding: 11px 22px;
+      }
+
       .birthday-heading {
         gap: 12px;
         padding: 8px 16px;
       }
 
       .cake-ui-layer {
-        padding: 46px 14px 24px;
+        padding: 82px 14px 20px;
       }
 
       .birthday-girl-badge {
         width: 64px;
         height: 64px;
-        margin-top: 10px;
+        margin-top: 6px;
       }
 
       .birthday-hat-wrap {
-        top: -52px;
-        width: 58px;
-        height: 78px;
+        top: -66px;
+        width: 55px;
+        height: 74px;
       }
 
       .cute-blow-btn {
         padding: 12px 24px;
       }
 
-      /* Điện thoại: khung ảnh phóng to nhỏ hơn bề ngang điện thoại một chút */
       .lightbox-frame {
         max-width: 84vw;
         max-height: 74vh;
@@ -1045,7 +1134,7 @@
   <!-- SCENE 1 CANVAS: Bầu trời thần tiên & Thảo nguyên hoa nở -->
   <canvas id="scene1-canvas" class="scene-canvas"></canvas>
 
-  <!-- SCENE 2 & 3 CANVAS: Đếm ngược 3-2-1 -> Bánh kem 3D lộng lẫy + Quỹ đạo 10 ảnh -> Pháo hoa -->
+  <!-- SCENE 2 & 3 CANVAS: Chùm hạt mở màn -> Đếm ngược 3-2-1 & Chữ hồng lung linh -> Tụ hạt thành bánh kem 3D -> Pháo hoa -->
   <canvas id="scene2-canvas" class="scene-canvas"></canvas>
 
   <!-- NÚT BẬT / TẮT ÂM THANH HỘP NHẠC -->
@@ -1094,6 +1183,13 @@
       </div>
     </div>
   </div>
+
+  <!-- DÒNG NOTE SIÊU CUTE DƯỚI CHÙM HẠT MỞ MÀN -->
+  <button id="intro-tap-btn" class="intro-tap-btn" type="button">
+    <span class="intro-tap-spark">✦</span>
+    <span>Bấm vô đây nè An</span>
+    <span class="intro-tap-spark">✨</span>
+  </button>
 
   <!-- SCENE 2: TIÊU ĐỀ BÁNH KEM + NÚT THỔI NẾN DỄ THƯƠNG -->
   <div class="cake-ui-layer">
@@ -1311,6 +1407,14 @@
         playMusicBoxNote(freq, 0.4, 0.075);
       }
 
+      function playWordSparkle(step = 0) {
+        init();
+        const freqs = [587.33, 659.25, 783.99, 1046.5];
+        const base = freqs[step % freqs.length];
+        playMusicBoxNote(base, 0.55, 0.065);
+        setTimeout(() => playMusicBoxNote(base * 1.25, 0.45, 0.05), 75);
+      }
+
       function playBlowWind() {
         init();
         if (isMuted || !ctx) return;
@@ -1357,6 +1461,7 @@
         playError,
         playUnlockMagic,
         playCountdownTick,
+        playWordSparkle,
         playBlowWind,
         playCelebrationChime
       };
@@ -1746,7 +1851,6 @@
         overlay.setAttribute('aria-hidden', 'true');
       }
 
-      // Bấm vào khoảng trống bên ngoài khung ảnh để đóng và quay về bánh kem
       overlay.addEventListener('click', () => close());
       frame.addEventListener('click', (e) => e.stopPropagation());
 
@@ -1758,7 +1862,8 @@
     })();
 
     /* ==========================================================================
-       MODULE 4: SCENE 2 & 3 — COUNTDOWN, GRAND 3D CAKE & 10 ORBITING PHOTOS
+       MODULE 4: SCENE 2 & 3 — INTRO CLUSTER, COUNTDOWN + PINK TEXT, PORTAL GATHER,
+                 GRAND 3D CAKE & 10 ORBITING PHOTOS
        ========================================================================== */
     const Scene2 = (() => {
       const canvas = document.getElementById('scene2-canvas');
@@ -1767,9 +1872,17 @@
       let animId = null;
       let running = false;
 
-      let phase = 'countdown';
-      let bgProgress = 0;
+      // Các giai đoạn:
+      // 'intro_cluster' -> 'countdown' -> 'text_seq' -> 'portal_gather' -> 'cake' -> 'blown'
+      let phase = 'intro_cluster';
+      let phaseStartTime = 0;
+      let introClicked = false;
+
+      // Tiến độ nền hồng quét từ trên xuống (0: nền đen -> 1: nền hồng rực rỡ)
+      let pinkCurtainProgress = 0;
       let cakeSolidAlpha = 0;
+      let portalDiscAlpha = 0;
+      let gatherStage = 0; // 0: mới hiện đĩa xoáy dưới, 1: hạt bay lên tụ thành bánh kem
 
       // Góc xoay bánh & góc quay quỹ đạo ảnh
       let cakeRotation = 0;
@@ -1786,8 +1899,11 @@
       let blowTime = 0;
       let countdownTimers = [];
 
+      // Hiển thị hào quang cho số đếm ngược và chữ màu hồng
       let currentDigit = null;
-      let digitAppearTime = 0;
+      let currentGlowText = null;
+      let currentGlowFontPx = 100;
+      let textAppearTime = 0;
 
       // 10 BỨC ẢNH QUAY QUANH BÁNH KEM NHƯ QUỸ ĐẠO TRÁI ĐẤT QUAY QUANH MẶT TRỜI
       const ORBIT_PHOTO_URLS = [
@@ -1821,13 +1937,25 @@
 
       const PARTICLE_COUNT = 5400;
       let particles = [];
-      let snowPetals = [];
+      let portalDiscParticles = [];
+      let spaceStars = [];
+      let shootingStars = [];
+      let snowFlakes = [];      // Hạt trắng rơi như tuyết trong màn đếm ngược & chữ hồng
+      let floralPetals = [];    // Cánh hoa & bông hoa rơi dày hơn khi nền hồng buông xuống
       let orbitSparkles = [];
       let flames = [];
       let smokeParticles = [];
       let fireworks = [];
       let confetti = [];
       let cakeTargets = [];
+
+      // Trục Y trung tâm: kéo bánh kem xuống phía dưới 1 xíu (0.605 thay vì 0.555)
+      function getCenterY() {
+        if (phase === 'intro_cluster' || phase === 'countdown' || phase === 'text_seq') {
+          return height * 0.50;
+        }
+        return height * 0.605;
+      }
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1839,7 +1967,6 @@
       }
 
       function getScaleFactor() {
-        // Tăng kích thước bánh kem to hơn một chút so với bản gốc, cân đối cả PC & Mobile
         const baseDiv = width < 640 ? 500 : 525;
         return Math.min(width, height) / baseDiv;
       }
@@ -1870,6 +1997,58 @@
           }
         }
         return pts;
+      }
+
+      /* LẤY MẪU HẠT CHO CÁC DÒNG CHỮ HỒNG LUNG LINH (CHUẨN DẤU TIẾNG VIỆT, CÂN ĐỐI MỌI MÀN HÌNH) */
+      function sampleTextTargets(textStr) {
+        const off = document.createElement('canvas');
+        const offW = 1040;
+        const offH = 260;
+        off.width = offW;
+        off.height = offH;
+        const octx = off.getContext('2d');
+        const baseFontPx = 126;
+        octx.fillStyle = '#ffffff';
+        octx.font = `700 ${baseFontPx}px Quicksand, sans-serif`;
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillText(textStr, offW / 2, offH / 2 + 6);
+
+        const img = octx.getImageData(0, 0, offW, offH).data;
+        const rawPts = [];
+        let minX = offW, maxX = 0, minY = offH, maxY = 0;
+
+        for (let y = 0; y < offH; y += 3) {
+          for (let x = 0; x < offW; x += 3) {
+            if (img[(y * offW + x) * 4 + 3] > 125) {
+              rawPts.push({ x, y });
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+
+        const textPxW = Math.max(1, maxX - minX);
+        const centerX = (minX + maxX) * 0.5;
+        const centerY = (minY + maxY) * 0.5;
+
+        // Tính tỉ lệ thế giới sao cho chữ luôn lớn, đẹp và không bao giờ tràn viền trên cả PC & Mobile
+        const scaleFactor = getScaleFactor();
+        const projMul = (780 / 990) * scaleFactor;
+        const maxScreenW = width < 640 ? width * 0.88 : Math.min(width * 0.82, 860);
+        const targetScreenW = Math.min(maxScreenW, textPxW * (width < 640 ? 0.62 : 1.05));
+        const worldPerPx = (targetScreenW / textPxW) / projMul;
+
+        const pts = rawPts.map(p => ({
+          x: (p.x - centerX) * worldPerPx,
+          y: (p.y - centerY) * worldPerPx,
+          z: (Math.random() - 0.5) * 16
+        }));
+
+        const glowFontPx = Math.round(baseFontPx * worldPerPx * projMul);
+        return { pts, glowFontPx };
       }
 
       function buildCakeTargets() {
@@ -1927,12 +2106,38 @@
         return pts;
       }
 
+      /* KHỞI TẠO CÁC HẠT ĐĨA XOÁY TRÒN LẤP LÁNH (GIỐNG ĐẦU VIDEO 15S) */
+      function initPortalDisc() {
+        const rings = 9;
+        portalDiscParticles = [];
+        for (let rIdx = 1; rIdx <= rings; rIdx++) {
+          const baseR = (rIdx / rings) * 148;
+          const count = 24 + rIdx * 18;
+          for (let i = 0; i < count; i++) {
+            const angle = (i / count) * Math.PI * 2 + Math.random() * 0.22;
+            const r = baseR + (Math.random() - 0.5) * 11;
+            portalDiscParticles.push({
+              angle,
+              baseR: r,
+              ringNorm: rIdx / rings,
+              spinSpeed: 0.008 + (1 - rIdx / rings) * 0.012,
+              size: 1.1 + Math.random() * 1.9,
+              phase: Math.random() * Math.PI * 2,
+              // Vị trí ban đầu bay tứ tán rồi gộp thành 1 chùm xoáy
+              scatterX: (Math.random() - 0.5) * 900,
+              scatterY: (Math.random() - 0.5) * 700,
+              scatterZ: (Math.random() - 0.5) * 450,
+              tint: Math.random() > 0.22 ? '#ffffff' : (Math.random() > 0.5 ? '#ffd6eb' : '#ffe8b5')
+            });
+          }
+        }
+      }
+
       /* VẼ MỘT BỨC ẢNH TRONG QUỸ ĐẠO (LUÔN HƯỚNG MẶT RA NGƯỜI XEM) */
       function drawSingleOrbitPhoto(item, now) {
         const { proj, alpha, photo } = item;
         const hoverScale = 1 + photo.hoverBoost * 0.14;
 
-        // Kích thước ảnh vừa đủ rõ nét để chiêm ngưỡng dễ dàng
         const baseW = width < 640 ? 64 : 84;
         const baseH = width < 640 ? 80 : 104;
         const w = baseW * proj.scale * hoverScale;
@@ -1945,7 +2150,6 @@
         const y = proj.y - frameH / 2;
         const radius = Math.max(6, 10 * proj.scale);
 
-        // Lưu vùng bấm (hitBox) để hỗ trợ hover & click phóng to
         photo.hitBox = {
           x, y, w: frameW, h: frameH,
           z: proj.z,
@@ -1955,14 +2159,12 @@
         ctx.save();
         ctx.globalAlpha = alpha;
 
-        // Hào quang dịu nhẹ khi di chuột vào hoặc ảnh đang ở phía trước
         ctx.shadowColor = photo.hoverBoost > 0.1
           ? 'rgba(255, 85, 145, 0.55)'
           : 'rgba(130, 38, 76, 0.28)';
         ctx.shadowBlur = (14 + photo.hoverBoost * 14) * proj.scale;
         ctx.shadowOffsetY = 6 * proj.scale;
 
-        // Khung ảnh Polaroid kem trắng ánh ngọc trai
         const frameGrad = ctx.createLinearGradient(x, y, x + frameW, y + frameH);
         frameGrad.addColorStop(0, '#fffefb');
         frameGrad.addColorStop(1, '#fff1f6');
@@ -1971,13 +2173,11 @@
         ctx.roundRect(x, y, frameW, frameH, radius);
         ctx.fill();
 
-        // Viền vàng hồng thanh lịch quanh khung
         ctx.shadowColor = 'transparent';
         ctx.lineWidth = (photo.hoverBoost > 0.1 ? 2.2 : 1.4) * Math.max(0.7, proj.scale);
         ctx.strokeStyle = photo.hoverBoost > 0.1 ? '#ff70a6' : 'rgba(232, 186, 135, 0.85)';
         ctx.stroke();
 
-        // Vùng ảnh bên trong (crop tỉ lệ chuẩn, ưu tiên phần trên để không cắt khuôn mặt)
         const ix = x + pad;
         const iy = y + pad;
         const ir = Math.max(4, radius - 3);
@@ -2005,7 +2205,6 @@
           ctx.fillRect(ix, iy, w, h);
         }
 
-        // Ánh bóng kính nhẹ góc trên
         const gloss = ctx.createLinearGradient(ix, iy, ix + w * 0.8, iy + h * 0.6);
         gloss.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
         gloss.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
@@ -2013,7 +2212,6 @@
         ctx.fillRect(ix, iy, w, h);
         ctx.restore();
 
-        // Ngôi sao nhỏ xinh dưới viền Polaroid
         const starY = iy + h + bottomPad * 0.52;
         ctx.fillStyle = '#e592b0';
         ctx.font = `${Math.max(7, Math.round(9 * proj.scale))}px Quicksand, sans-serif`;
@@ -2026,7 +2224,7 @@
 
       /* TÍNH TOÁN VỊ TRÍ 10 ẢNH TRÊN QUỸ ĐẠO QUANH BÁNH KEM */
       function computeOrbitPhotos(now) {
-        if (phase === 'countdown' || cakeSolidAlpha < 0.05) {
+        if ((phase !== 'cake' && phase !== 'blown') || cakeSolidAlpha < 0.08) {
           orbitPhotos.forEach(p => { p.hitBox = null; });
           return { back: [], front: [] };
         }
@@ -2034,7 +2232,7 @@
         const isMobile = width < 640;
         const orbitRx = isMobile ? 268 : 342;
         const orbitRz = isMobile ? 255 : 318;
-        const orbitTilt = 0.26; // Nghiêng quỹ đạo kiểu hành tinh để thấy rõ lớp sau & lớp trước
+        const orbitTilt = 0.26;
         const spreadFactor = Math.min(1, cakeSolidAlpha * 1.15);
 
         const back = [];
@@ -2047,31 +2245,24 @@
           const angle = orbitAngle + (idx / orbitPhotos.length) * Math.PI * 2;
           const x = Math.cos(angle) * orbitRx * spreadFactor;
           const z = Math.sin(angle) * orbitRz * spreadFactor;
-          // Quỹ đạo lượn nhẹ từ trên xuống dưới như quỹ đạo hành tinh quanh mặt trời
           const y = -28 + Math.sin(angle + 0.6) * 44 + Math.sin(now * 0.0018 + idx) * 6;
 
           const proj = project3D(x, y, z, 0, orbitTilt);
-          // Độ mờ theo chiều sâu (sau bánh hơi dịu nhẹ, trước bánh sáng rõ rực rỡ)
           const depthRatio = Math.max(0, Math.min(1, (320 - proj.z) / 640));
           const alpha = cakeSolidAlpha * (0.76 + depthRatio * 0.24);
 
           const item = { photo, proj, alpha };
-          if (proj.z > 0) {
-            back.push(item);
-          } else {
-            front.push(item);
-          }
+          if (proj.z > 0) back.push(item);
+          else front.push(item);
         });
 
-        // Sắp xếp xa -> gần để ảnh gần luôn đè lên ảnh xa
         back.sort((a, b) => b.proj.z - a.proj.z);
         front.sort((a, b) => b.proj.z - a.proj.z);
         return { back, front };
       }
 
-      /* VẼ ĐƯỜNG QUỸ ĐẠO ÁNH KIM MỜ ẢO QUANH BÁNH KEM */
       function drawOrbitRing(isFrontHalf, alpha) {
-        if (alpha <= 0.05) return;
+        if (alpha <= 0.08) return;
         const isMobile = width < 640;
         const orbitRx = isMobile ? 268 : 342;
         const orbitRz = isMobile ? 255 : 318;
@@ -2104,6 +2295,126 @@
         ctx.restore();
       }
 
+      /* VẼ CHÙM HẠT XOÁY TRÒN LẤP LÁNH (DÙNG CHO MỞ MÀN & ĐẾ TỤ HẠT DƯỚI BÁNH KEM) */
+      function drawPortalDisc(now, yOffset3D, scaleMul, alpha, gatherFactor) {
+        if (alpha <= 0.01) return;
+        const tilt = 0.88;
+        const centerProj = project3D(0, yOffset3D, 0, 0, tilt);
+
+        ctx.save();
+        // Ánh sáng dịu trung tâm chùm hạt
+        const glowR = 165 * centerProj.scale * scaleMul;
+        const glow = ctx.createRadialGradient(centerProj.x, centerProj.y, 4, centerProj.x, centerProj.y, glowR);
+        glow.addColorStop(0, `rgba(255, 238, 248, ${0.24 * alpha})`);
+        glow.addColorStop(0.5, `rgba(255, 160, 205, ${0.12 * alpha})`);
+        glow.addColorStop(1, 'rgba(255, 150, 200, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.ellipse(centerProj.x, centerProj.y, glowR, glowR * 0.56, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const easeGather = 1 - Math.pow(1 - Math.max(0, Math.min(1, gatherFactor)), 3);
+
+        portalDiscParticles.forEach(dp => {
+          dp.angle += dp.spinSpeed;
+          const ripple = Math.sin(now * 0.0035 - dp.ringNorm * 8.5) * 6;
+          const r = (dp.baseR + ripple) * scaleMul;
+          const tx = Math.cos(dp.angle) * r;
+          const tz = Math.sin(dp.angle) * r;
+          const ty = yOffset3D + Math.sin(now * 0.004 + dp.phase) * 3;
+
+          const px = dp.scatterX + (tx - dp.scatterX) * easeGather;
+          const py = dp.scatterY + (ty - dp.scatterY) * easeGather;
+          const pz = dp.scatterZ + (tz - dp.scatterZ) * easeGather;
+
+          const p = project3D(px, py, pz, 0, tilt);
+          if (p.scale <= 0) return;
+
+          const twinkle = 0.45 + 0.55 * Math.sin(now * 0.006 + dp.phase);
+          ctx.globalAlpha = alpha * twinkle * (0.6 + 0.4 * easeGather);
+          ctx.fillStyle = dp.tint;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(0.8, dp.size * p.scale), 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      /* VẼ MỘT BÔNG HOA 5 CÁNH HOẶC CÁNH HOA RƠI RỰC RỠ */
+      function drawFloralItem(f) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rot);
+        ctx.globalAlpha = f.alpha;
+
+        if (f.kind === 'blossom') {
+          ctx.fillStyle = f.color;
+          const r = f.size;
+          for (let k = 0; k < 5; k++) {
+            ctx.save();
+            ctx.rotate((k * Math.PI * 2) / 5);
+            ctx.beginPath();
+            ctx.ellipse(0, -r * 0.58, r * 0.34, r * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.fillStyle = '#ffe599';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = f.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -f.size);
+          ctx.bezierCurveTo(f.size * 0.85, -f.size * 0.35, f.size * 0.7, f.size * 0.85, 0, f.size);
+          ctx.bezierCurveTo(-f.size * 0.7, f.size * 0.85, -f.size * 0.85, -f.size * 0.35, 0, -f.size);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      /* VẼ HÌNH DẠNG HẠT ĐA DẠNG KHI GỘP THÀNH BÁNH KEM (HOA, TUYẾT, MẢNH VỤN MÀU) */
+      function drawGatherParticle(p, proj, now, blendToCake) {
+        const size = Math.max(1.0, p.size * proj.scale);
+        ctx.save();
+        ctx.translate(proj.x, proj.y);
+        ctx.rotate(now * 0.003 * p.spinDir + p.phase);
+
+        if (blendToCake < 0.72) {
+          const shapeScale = size * (1.55 - blendToCake * 0.7);
+          if (p.gatherShape === 'petal') {
+            ctx.fillStyle = p.gatherColor;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, shapeScale * 1.25, shapeScale * 0.65, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.gatherShape === 'snowflake') {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = Math.max(0.8, shapeScale * 0.28);
+            for (let a = 0; a < 3; a++) {
+              const ang = (a * Math.PI) / 3;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(ang) * -shapeScale * 1.15, Math.sin(ang) * -shapeScale * 1.15);
+              ctx.lineTo(Math.cos(ang) * shapeScale * 1.15, Math.sin(ang) * shapeScale * 1.15);
+              ctx.stroke();
+            }
+          } else if (p.gatherShape === 'shard') {
+            ctx.fillStyle = p.gatherColor;
+            ctx.fillRect(-shapeScale * 0.75, -shapeScale * 0.5, shapeScale * 1.5, shapeScale);
+          } else {
+            ctx.fillStyle = p.gatherColor;
+            ctx.beginPath();
+            ctx.arc(0, 0, shapeScale * 0.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
       /* VẼ BÁNH KEM 3D HOÀNG GIA SIÊU LỘNG LẪY */
       function drawVolumetricCake(rotY, tiltX, alpha, now) {
         if (alpha <= 0.01) return;
@@ -2127,13 +2438,12 @@
         ctx.arc(midC.x, midC.y, auraR, 0, Math.PI * 2);
         ctx.fill();
 
-        // 1. Chân đế bánh hoàng gia (Royal Fluted Gold Pedestal)
+        // 1. Chân đế bánh hoàng gia
         const footC = projCenter(158);
         const stemTopC = projCenter(118);
         const footRx = 104 * footC.scale;
         const footRy = footRx * sinTilt * 0.92;
 
-        // Bóng đổ mềm dưới chân đế
         const shadowGrad = ctx.createRadialGradient(footC.x, footC.y + 10 * scaleFactor, footRx * 0.2, footC.x, footC.y + 10 * scaleFactor, footRx * 2.05);
         shadowGrad.addColorStop(0, 'rgba(130, 38, 76, 0.28)');
         shadowGrad.addColorStop(0.55, 'rgba(130, 38, 76, 0.10)');
@@ -2143,7 +2453,6 @@
         ctx.ellipse(footC.x, footC.y + 10 * scaleFactor, footRx * 2.0, footRy * 1.55, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Đế chân trụ ánh vàng hồng sang trọng
         const footGrad = ctx.createLinearGradient(footC.x - footRx, footC.y, footC.x + footRx, footC.y);
         footGrad.addColorStop(0, '#b97e48');
         footGrad.addColorStop(0.28, '#fff1c9');
@@ -2158,7 +2467,6 @@
         ctx.strokeStyle = 'rgba(255, 245, 210, 0.85)';
         ctx.stroke();
 
-        // Cổ trụ uốn lượn
         const stemW = 38 * stemTopC.scale;
         ctx.fillStyle = footGrad;
         ctx.beginPath();
@@ -2169,12 +2477,10 @@
         ctx.closePath();
         ctx.fill();
 
-        // Mặt đĩa bánh viền ren sứ & viền vàng ánh kim
         const plateC = projCenter(118);
         const plateRx = 228 * plateC.scale;
         const plateRy = plateRx * sinTilt * 0.92;
 
-        // Vòng ren vỏ sò (Scalloped Lace Rim) dưới đĩa bánh
         const laceCount = 36;
         ctx.fillStyle = 'rgba(255, 248, 251, 0.92)';
         for (let i = 0; i < laceCount; i++) {
@@ -2199,7 +2505,6 @@
         ctx.strokeStyle = '#e4af5d';
         ctx.stroke();
 
-        // Vẽ họa tiết chần bông kim cương (Quilted Fondant) + đính ngọc trai vàng
         function drawQuiltedPattern(radius, yTop, yBottom) {
           const cols = 12;
           const rows = 2;
@@ -2229,7 +2534,6 @@
                 ctx.closePath();
                 ctx.stroke();
 
-                // Hạt ngọc trai vàng ngay đỉnh giao nhau
                 const pr = 2.6 * pTop.scale;
                 const pg = ctx.createRadialGradient(pTop.x - pr * 0.3, pTop.y - pr * 0.3, 0.3, pTop.x, pTop.y, pr);
                 pg.addColorStop(0, '#fffbe6');
@@ -2245,7 +2549,6 @@
           ctx.restore();
         }
 
-        // Vẽ từng tầng bánh với lớp kem chảy bóng bẩy & dải ruy-băng kem uốn lượn
         function drawTier(radius, yTop, yBottom, sidePalette, topColor, dripColor, swagColor, quilted = false) {
           const topC = projCenter(yTop);
           const botC = projCenter(yBottom);
@@ -2267,11 +2570,8 @@
           ctx.closePath();
           ctx.fill();
 
-          if (quilted) {
-            drawQuiltedPattern(radius, yTop, yBottom);
-          }
+          if (quilted) drawQuiltedPattern(radius, yTop, yBottom);
 
-          // Dải kem uốn lượn hoàng gia (Frosting Swags) + giọt vàng
           if (swagColor) {
             const swagCount = 8;
             const yMid = (yTop + yBottom) * 0.54;
@@ -2293,7 +2593,6 @@
             }
             ctx.stroke();
 
-            // Giọt ngọc trai vàng treo dưới mỗi đỉnh sóng
             for (let k = 0; k < swagCount; k++) {
               const a = ((k + 0.5) / swagCount) * Math.PI * 2;
               const p = project3D(Math.cos(a) * (radius + 2.5), yMid + 21, Math.sin(a) * (radius + 2.5), rotY, tiltX);
@@ -2306,7 +2605,6 @@
             }
           }
 
-          // Kem chảy bóng mượt (Glossy Ganache Drips)
           ctx.fillStyle = dripColor;
           ctx.beginPath();
           const steps = 48;
@@ -2325,7 +2623,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // Mặt trên tầng bánh ánh mượt
           const topGrad = ctx.createRadialGradient(topC.x - rx * 0.28, topC.y - ry * 0.2, rx * 0.05, topC.x, topC.y, rx);
           topGrad.addColorStop(0, '#ffffff');
           topGrad.addColorStop(0.72, topColor);
@@ -2336,7 +2633,6 @@
           ctx.fill();
         }
 
-        // Hạt ngọc trai / sò kem quanh viền tầng
         function drawCreamPearls(radius, yPos, count, pearlSize, color, goldAccent = false) {
           const items = [];
           for (let i = 0; i < count; i++) {
@@ -2359,7 +2655,6 @@
           });
         }
 
-        // Hoa hồng kem bơ xoắn & lá bạc hà tinh xảo
         function drawButtercreamRoses(radius, yPos, count, size = 10) {
           const list = [];
           for (let i = 0; i < count; i++) {
@@ -2372,14 +2667,12 @@
             const r = size * m.scale;
             ctx.save();
             ctx.translate(m.x, m.y);
-            // Hai chiếc lá xanh bạc hà
             ctx.fillStyle = '#52b788';
             ctx.beginPath();
             ctx.ellipse(-r * 0.9, r * 0.25, r * 0.55, r * 0.24, -0.4, 0, Math.PI * 2);
             ctx.ellipse(r * 0.9, r * 0.25, r * 0.55, r * 0.24, 0.4, 0, Math.PI * 2);
             ctx.fill();
 
-            // Đóa hoa hồng nhiều lớp cánh
             const baseCol = m.idx % 2 === 0 ? '#ff7aa8' : '#ffb8cf';
             const innerCol = m.idx % 2 === 0 ? '#ffd6e6' : '#fff0f5';
             ctx.fillStyle = baseCol;
@@ -2402,7 +2695,6 @@
           });
         }
 
-        // Bánh Macaron Pháp pastel
         function drawMacarons(radius, yPos, count) {
           const macPalette = ['#ff9ebb', '#ffe082', '#d7b2ff', '#a8f0dc', '#ffb799'];
           const list = [];
@@ -2436,7 +2728,6 @@
           });
         }
 
-        // Dâu tây tươi phủ bóng + việt quất mọng nước
         function drawBerries(radius, yPos, count) {
           const items = [];
           for (let i = 0; i < count; i++) {
@@ -2474,14 +2765,12 @@
               ctx.beginPath();
               ctx.ellipse(-r * 0.32, -r * 0.25, r * 0.18, r * 0.34, -0.35, 0, Math.PI * 2);
               ctx.fill();
-              // Hạt dâu vàng nhỏ
               ctx.fillStyle = '#ffe599';
               [[-0.2, 0.15], [0.22, 0.05], [0, 0.4], [0.3, -0.25]].forEach(([dx, dy]) => {
                 ctx.beginPath();
                 ctx.arc(dx * r, dy * r, r * 0.07, 0, Math.PI * 2);
                 ctx.fill();
               });
-              // Cuống lá xanh
               ctx.fillStyle = '#38a169';
               ctx.beginPath();
               ctx.ellipse(-r * 0.28, -r * 0.78, r * 0.38, r * 0.17, -0.35, 0, Math.PI * 2);
@@ -2492,28 +2781,23 @@
           });
         }
 
-        // Tầng 1 (Đáy): Hồng dâu chần bông kim cương + Ngọc trai vàng + Macaron + Hoa hồng kem
         drawTier(172, 28, 114, ['#e26d95', '#fbb8cf', '#eb7da2', '#ca567d', '#a63e64'], '#fff9fb', 'rgba(255, 250, 252, 0.97)', null, true);
         drawCreamPearls(172, 113, 36, 8.2, '#fff5f8', true);
         drawMacarons(148, 22, 10);
         drawButtercreamRoses(134, 24, 5, 9.5);
 
-        // Tầng 2 (Giữa): Hồng rượu vang nhung + Dải ruy-băng vàng + Dâu tây & Việt quất
         drawTier(120, -44, 28, ['#9e5164', '#d48d9d', '#ad5d70', '#874052', '#6a2c3c'], '#fff6f8', 'rgba(255, 238, 246, 0.95)', 'rgba(255, 232, 165, 0.9)', false);
         drawCreamPearls(120, 27, 26, 6.2, '#fff5f8', true);
         drawBerries(98, -48, 12);
 
-        // Tầng 3 (Đỉnh): Hồng sữa ngọt ngào + Hoa hồng nhỏ + Ngọc trai ánh kim
         drawTier(73, -104, -44, ['#dd7b9c', '#fcc6d8', '#e688a7', '#c56082', '#a34465'], '#ffffff', 'rgba(255, 196, 218, 0.96)', 'rgba(255, 235, 160, 0.9)', false);
         drawCreamPearls(73, -45, 20, 5.2, '#fff8fa', true);
         drawButtercreamRoses(66, -102, 6, 7.2);
         drawCreamPearls(66, -104, 18, 4.2, '#ffe07d', false);
 
-        // Vương miện công chúa & Topper số "18" vàng ánh kim lộng lẫy
         const topperBase = project3D(0, -104, 0, rotY, tiltX);
         const topperTop = project3D(0, -194, 0, rotY, tiltX);
         ctx.save();
-        // Que cắm vàng
         ctx.strokeStyle = '#d9a441';
         ctx.lineWidth = 2.6 * topperBase.scale;
         ctx.beginPath();
@@ -2523,7 +2807,6 @@
         ctx.lineTo(topperTop.x + 11 * topperTop.scale, topperTop.y + 18 * topperTop.scale);
         ctx.stroke();
 
-        // Vòng vương miện nhỏ xinh phía trên số 18
         const crownY = topperTop.y - 30 * topperTop.scale;
         const cw = 26 * topperTop.scale;
         const ch = 15 * topperTop.scale;
@@ -2548,13 +2831,11 @@
         ctx.fill();
         ctx.stroke();
 
-        // Viên ngọc hồng trên đỉnh vương miện
         ctx.fillStyle = '#ff6fa2';
         ctx.beginPath();
         ctx.arc(topperTop.x, crownY - ch * 0.78, 3.2 * topperTop.scale, 0, Math.PI * 2);
         ctx.fill();
 
-        // Số 18 ánh kim lấp lánh
         const tFontSize = Math.round(48 * topperTop.scale);
         ctx.font = `700 ${tFontSize}px "Playfair Display", serif`;
         ctx.textAlign = 'center';
@@ -2570,7 +2851,6 @@
         ctx.fillText('18', topperTop.x, topperTop.y);
         ctx.restore();
 
-        // 6 cây nến xoắn sọc pastel + đế nến mạ vàng
         const sortedCandles = flames.map((f) => ({
           f,
           bot: project3D(f.x, -104, f.z, rotY, tiltX),
@@ -2581,7 +2861,6 @@
           const w = 9.2 * top.scale;
           const h = Math.max(10, bot.y - top.y);
 
-          // Đế cắm nến vàng nhỏ
           ctx.fillStyle = '#f2c15a';
           ctx.beginPath();
           ctx.ellipse(bot.x, bot.y, w * 0.75, w * 0.34, 0, 0, Math.PI * 2);
@@ -2619,26 +2898,60 @@
 
       function initParticles() {
         cakeTargets = buildCakeTargets();
-        particles = Array.from({ length: PARTICLE_COUNT }, () => ({
-          x: (Math.random() - 0.5) * 600,
-          y: (Math.random() - 0.5) * 500,
-          z: (Math.random() - 0.5) * 300,
+        initPortalDisc();
+
+        const gatherShapes = ['petal', 'petal', 'snowflake', 'shard', 'sparkle'];
+        const gatherPalette = ['#ff80b5', '#ffb3d9', '#ffffff', '#ffe082', '#d7b2ff', '#ff5c93', '#a8f0dc', '#ffd6e8'];
+
+        particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+          x: (Math.random() - 0.5) * 650,
+          y: (Math.random() - 0.5) * 520,
+          z: (Math.random() - 0.5) * 320,
           tx: 0, ty: 0, tz: 0,
           color: '#ffffff',
           size: 1.8,
-          speed: 0.055 + Math.random() * 0.045,
-          phase: Math.random() * Math.PI * 2
+          speed: 0.045 + Math.random() * 0.04,
+          phase: Math.random() * Math.PI * 2,
+          gatherShape: gatherShapes[i % gatherShapes.length],
+          gatherColor: gatherPalette[i % gatherPalette.length],
+          spinDir: Math.random() > 0.5 ? 1 : -1,
+          delayNorm: Math.random()
         }));
 
-        snowPetals = Array.from({ length: 78 }, () => ({
+        spaceStars = Array.from({ length: 130 }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 26,
-          vy: 24 + Math.random() * 38,
-          size: 3.5 + Math.random() * 5,
+          r: 0.7 + Math.random() * 1.6,
+          phase: Math.random() * Math.PI * 2,
+          speed: 1.5 + Math.random() * 2.5
+        }));
+
+        shootingStars = [];
+
+        // Hạt trắng rơi như tuyết trong màn đếm ngược & chữ hồng
+        snowFlakes = Array.from({ length: 110 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 20,
+          vy: 26 + Math.random() * 44,
+          size: 1.8 + Math.random() * 3.4,
           rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 2,
           alpha: 0.4 + Math.random() * 0.55
+        }));
+
+        // Cánh hoa & bông hoa rơi dày dặn hơn khi nền hồng quét từ trên xuống
+        const floralColors = ['#ff8bb8', '#ffb3d1', '#ffd6e8', '#fff0f6', '#ff6fa2', '#ffc7dd', '#ffe4ef'];
+        floralPetals = Array.from({ length: 145 }, () => ({
+          x: Math.random() * width,
+          y: -Math.random() * height * 1.15,
+          vx: (Math.random() - 0.5) * 32,
+          vy: 28 + Math.random() * 44,
+          size: 4.0 + Math.random() * 5.6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 2.5,
+          alpha: 0.52 + Math.random() * 0.42,
+          kind: Math.random() < 0.34 ? 'blossom' : 'petal',
+          color: floralColors[Math.floor(Math.random() * floralColors.length)]
         }));
 
         orbitSparkles = Array.from({ length: 46 }, (_, i) => ({
@@ -2658,7 +2971,8 @@
 
       function assignDigit(digitStr) {
         currentDigit = digitStr;
-        digitAppearTime = performance.now();
+        currentGlowText = null;
+        textAppearTime = performance.now();
         const pts = sampleDigitTargets(digitStr);
         const palette = ['#ffffff', '#fff0f6', '#ffd6e8', '#ffb3d1'];
         particles.forEach((p, i) => {
@@ -2681,15 +2995,72 @@
         });
       }
 
-      function assignCake() {
+      function assignPinkText(textStr) {
         currentDigit = null;
+        currentGlowText = textStr;
+        textAppearTime = performance.now();
+        const { pts, glowFontPx } = sampleTextTargets(textStr);
+        currentGlowFontPx = glowFontPx;
+        const pinkPalette = ['#ff2e88', '#ff59a5', '#ff85c0', '#ffb8dc', '#ff4796', '#ffe3f1', '#ff70b8'];
+
+        particles.forEach((p, i) => {
+          if (i < Math.min(PARTICLE_COUNT - 360, pts.length * 2.3)) {
+            const t = pts[i % pts.length];
+            p.tx = t.x + (Math.random() - 0.5) * 2.2;
+            p.ty = t.y + (Math.random() - 0.5) * 2.2;
+            p.tz = t.z;
+            p.color = pinkPalette[i % pinkPalette.length];
+            p.size = 1.9 + (i % 4 === 0 ? 0.85 : 0.25);
+          } else {
+            const a = Math.random() * Math.PI * 2;
+            const r = 240 + Math.random() * 340;
+            p.tx = Math.cos(a) * r;
+            p.ty = (Math.random() - 0.5) * 460;
+            p.tz = Math.sin(a) * r;
+            p.color = i % 2 === 0 ? 'rgba(255, 130, 195, 0.45)' : 'rgba(255, 215, 238, 0.42)';
+            p.size = 1.35;
+          }
+        });
+      }
+
+      /* ĐƯA HẠT XUỐNG CHÙM XOÁY DƯỚI BÁNH KEM RỒI GỘP DẦN LÊN THÀNH BÁNH KEM */
+      function preparePortalGatherParticles() {
+        currentDigit = null;
+        currentGlowText = null;
         particles.forEach((p, i) => {
           const t = cakeTargets[i % cakeTargets.length];
+          // Đưa điểm bắt đầu về vùng chùm xoáy dưới đáy bánh (y ~ 168) và không gian xung quanh
+          const fromPortal = i % 5 !== 0;
+          if (fromPortal) {
+            const a = Math.random() * Math.PI * 2;
+            const r = 20 + Math.random() * 140;
+            p.x = Math.cos(a) * r;
+            p.y = 165 + (Math.random() - 0.5) * 24;
+            p.z = Math.sin(a) * r;
+          } else {
+            p.x = (Math.random() - 0.5) * 680;
+            p.y = -320 - Math.random() * 180;
+            p.z = (Math.random() - 0.5) * 380;
+          }
           p.tx = t.x;
           p.ty = t.y;
           p.tz = t.z;
           p.color = t.color;
           p.size = t.size;
+          // Hạt tầng dưới tụ trước, tầng trên & nến tụ sau giống hiệu ứng bay lên trong video 15s
+          const heightNorm = Math.max(0, Math.min(1, (125 - t.y) / 295));
+          p.delayNorm = heightNorm * 0.58 + Math.random() * 0.25;
+        });
+      }
+
+      function spawnShootingStar() {
+        shootingStars.push({
+          x: Math.random() * width * 0.85,
+          y: Math.random() * height * 0.45,
+          vx: 8 + Math.random() * 7,
+          vy: 2.5 + Math.random() * 4,
+          len: 55 + Math.random() * 70,
+          life: 1
         });
       }
 
@@ -2741,73 +3112,186 @@
         const depth = fov / (fov + fz + 210);
         return {
           x: width / 2 + rx * depth * scaleFactor,
-          y: height * 0.555 + ry * depth * scaleFactor,
+          y: getCenterY() + ry * depth * scaleFactor,
           scale: depth * scaleFactor,
           z: fz
         };
       }
 
-      function render(now) {
-        if (!running) return;
-
-        if (phase !== 'countdown' && bgProgress < 1) {
-          bgProgress = Math.min(1, bgProgress + 0.018);
+      /* VẼ NỀN CHUYỂN MƯỢT TỪ ĐEN SANG HỒNG TỪ TRÊN XUỐNG */
+      function drawBackground(now) {
+        if (phase === 'intro_cluster') {
+          const darkGrad = ctx.createRadialGradient(width / 2, height * 0.5, 20, width / 2, height * 0.5, Math.max(width, height) * 0.78);
+          darkGrad.addColorStop(0, '#100818');
+          darkGrad.addColorStop(1, '#040208');
+          ctx.fillStyle = darkGrad;
+          ctx.fillRect(0, 0, width, height);
+          return;
         }
-        if (phase !== 'countdown' && cakeSolidAlpha < 1) {
-          cakeSolidAlpha = Math.min(1, cakeSolidAlpha + 0.015);
+
+        if (phase === 'countdown' || phase === 'text_seq') {
+          const darkGrad = ctx.createRadialGradient(width / 2, height * 0.48, 20, width / 2, height * 0.5, Math.max(width, height) * 0.78);
+          darkGrad.addColorStop(0, '#120a1f');
+          darkGrad.addColorStop(1, '#200e2e');
+          ctx.fillStyle = darkGrad;
+          ctx.fillRect(0, 0, width, height);
+          return;
         }
 
-        const r1 = Math.round(16 + (255 - 16) * bgProgress);
-        const g1 = Math.round(10 + (240 - 10) * bgProgress);
-        const b1 = Math.round(28 + (246 - 28) * bgProgress);
-        const r2 = Math.round(32 + (255 - 32) * bgProgress);
-        const g2 = Math.round(14 + (214 - 14) * bgProgress);
-        const b2 = Math.round(46 + (230 - 46) * bgProgress);
-
-        const bgGrad = ctx.createRadialGradient(width / 2, height * 0.48, 20, width / 2, height * 0.5, Math.max(width, height) * 0.78);
-        bgGrad.addColorStop(0, `rgb(${r1},${g1},${b1})`);
-        bgGrad.addColorStop(1, `rgb(${r2},${g2},${b2})`);
-        ctx.fillStyle = bgGrad;
+        // Giai đoạn portal_gather / cake / blown:
+        // Vẽ nền hồng gốc của bạn trước, sau đó phủ màn đen rút dần từ trên xuống dưới
+        const pinkGrad = ctx.createRadialGradient(width / 2, height * 0.48, 20, width / 2, height * 0.5, Math.max(width, height) * 0.78);
+        pinkGrad.addColorStop(0, 'rgb(255, 240, 246)');
+        pinkGrad.addColorStop(1, 'rgb(255, 214, 230)');
+        ctx.fillStyle = pinkGrad;
         ctx.fillRect(0, 0, width, height);
 
-        snowPetals.forEach(s => {
-          s.x += s.vx * 0.016 + Math.sin(now * 0.001 + s.rot) * 0.35;
-          s.y += s.vy * 0.016;
-          s.rot += s.vrot * 0.016;
-          if (s.y > height + 15) { s.y = -15; s.x = Math.random() * width; }
-          if (s.x > width + 15) s.x = -15;
-          if (s.x < -15) s.x = width + 15;
+        if (pinkCurtainProgress < 1) {
+          const p = pinkCurtainProgress;
+          const feather = 0.34;
+          const edge = p * (1 + feather) - feather;
+          const t0 = Math.max(0, Math.min(1, edge));
+          const t1 = Math.max(0, Math.min(1, edge + feather));
 
-          ctx.save();
-          ctx.translate(s.x, s.y);
-          ctx.rotate(s.rot);
-          ctx.fillStyle = bgProgress > 0.5
-            ? `rgba(255, 165, 198, ${s.alpha * 0.72})`
-            : `rgba(255, 225, 240, ${s.alpha})`;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, s.size, s.size * 0.55, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        });
+          const curtainGrad = ctx.createLinearGradient(0, 0, 0, height);
+          curtainGrad.addColorStop(0, p > 0.01 ? 'rgba(10, 5, 18, 0)' : 'rgba(6, 3, 12, 1)');
+          curtainGrad.addColorStop(t0, 'rgba(10, 5, 18, 0)');
+          curtainGrad.addColorStop(t1, 'rgba(8, 4, 15, 0.98)');
+          curtainGrad.addColorStop(1, 'rgba(5, 2, 10, 1)');
+          ctx.fillStyle = curtainGrad;
+          ctx.fillRect(0, 0, width, height);
+        }
+      }
 
-        // Quỹ đạo 10 bức ảnh luôn xoay mượt đều đặn quanh bánh kem
-        if (phase !== 'countdown') {
+      function render(now) {
+        if (!running) return;
+        const dtPhase = (now - phaseStartTime) / 1000;
+
+        // Cập nhật tiến độ nền hồng từ trên xuống & độ hiện khối bánh kem
+        if (phase === 'portal_gather') {
+          if (gatherStage === 0) {
+            portalDiscAlpha = Math.min(1, portalDiscAlpha + 0.032);
+          } else {
+            // Bắt đầu quét nền hồng từ trên xuống song song với quá trình hạt gộp thành bánh kem
+            pinkCurtainProgress = Math.min(1, pinkCurtainProgress + 0.0052);
+            if (pinkCurtainProgress > 0.55) {
+              cakeSolidAlpha = Math.min(1, cakeSolidAlpha + 0.014);
+              portalDiscAlpha = Math.max(0, portalDiscAlpha - 0.018);
+            }
+          }
+        } else if (phase === 'cake' || phase === 'blown') {
+          pinkCurtainProgress = Math.min(1, pinkCurtainProgress + 0.025);
+          cakeSolidAlpha = Math.min(1, cakeSolidAlpha + 0.022);
+          portalDiscAlpha = Math.max(0, portalDiscAlpha - 0.03);
+        }
+
+        // 1) Vẽ nền
+        drawBackground(now);
+
+        // 2) Sao đêm & sao băng trong không gian đen (intro_cluster & đầu portal_gather)
+        const starSpaceAlpha = phase === 'intro_cluster'
+          ? 0.72
+          : (phase === 'portal_gather' ? Math.max(0, 1 - pinkCurtainProgress * 1.45) : 0);
+
+        if (starSpaceAlpha > 0.02) {
+          spaceStars.forEach(st => {
+            const tw = 0.35 + 0.65 * Math.sin(now * 0.0028 * st.speed + st.phase);
+            ctx.fillStyle = `rgba(255, 248, 255, ${tw * starSpaceAlpha})`;
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          if (phase === 'portal_gather' && pinkCurtainProgress < 0.45 && Math.random() < 0.04) {
+            spawnShootingStar();
+          }
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const ss = shootingStars[i];
+            ss.x += ss.vx;
+            ss.y += ss.vy;
+            ss.life -= 0.025;
+            if (ss.life <= 0) {
+              shootingStars.splice(i, 1);
+            } else {
+              const g = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 5, ss.y - ss.vy * 5);
+              g.addColorStop(0, `rgba(255, 255, 255, ${ss.life * starSpaceAlpha})`);
+              g.addColorStop(1, 'rgba(255, 190, 225, 0)');
+              ctx.strokeStyle = g;
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(ss.x, ss.y);
+              ctx.lineTo(ss.x - ss.vx * 5, ss.y - ss.vy * 5);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 3) Hạt trắng rơi như tuyết trong màn đếm ngược & chữ hồng (giữ đúng không khí code gốc)
+        if (phase === 'countdown' || phase === 'text_seq') {
+          snowFlakes.forEach(s => {
+            s.x += s.vx * 0.016 + Math.sin(now * 0.0012 + s.rot) * 0.35;
+            s.y += s.vy * 0.016;
+            if (s.y > height + 10) { s.y = -10; s.x = Math.random() * width; }
+            if (s.x > width + 10) s.x = -10;
+            if (s.x < -10) s.x = width + 10;
+
+            ctx.fillStyle = `rgba(255, 238, 248, ${s.alpha})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // 4) Cánh hoa & bông hoa rơi dày đẹp từ trên xuống khi nền hồng xuất hiện
+        if ((phase === 'portal_gather' && pinkCurtainProgress > 0.04) || phase === 'cake' || phase === 'blown') {
+          const floralIntensity = Math.min(1, pinkCurtainProgress * 1.25);
+          floralPetals.forEach(f => {
+            f.x += f.vx * 0.016 + Math.sin(now * 0.0014 + f.rot) * 0.48;
+            f.y += f.vy * 0.016;
+            f.rot += f.vrot * 0.016;
+            if (f.y > height + 20) {
+              f.y = -18 - Math.random() * 40;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 20) f.x = -20;
+            if (f.x < -20) f.x = width + 20;
+
+            if (f.y < height * Math.min(1.08, pinkCurtainProgress * 1.25 + 0.12)) {
+              ctx.save();
+              ctx.globalAlpha = floralIntensity;
+              drawFloralItem(f);
+              ctx.restore();
+            }
+          });
+        }
+
+        // 5) GIAI ĐOẠN MỞ MÀN: Chùm mảnh nhỏ xoáy tròn lấp lánh (như đầu video 15s)
+        if (phase === 'intro_cluster') {
+          const gatherRatio = Math.min(1, dtPhase / 1.45);
+          const pulse = 1 + Math.sin(now * 0.003) * 0.035;
+          drawPortalDisc(now, -22, (width < 640 ? 0.85 : 0.96) * pulse, 1, gatherRatio);
+          animId = requestAnimationFrame(render);
+          return;
+        }
+
+        // Góc xoay bánh kem & quỹ đạo ảnh
+        if (phase === 'cake' || phase === 'blown') {
           orbitAngle += 0.0052;
         }
 
-        // Bánh kem xoay tự động + xoay kéo tay mượt mà
-        if (phase === 'countdown') {
+        if (phase === 'countdown' || phase === 'text_seq') {
           cakeRotation = 0;
         } else if (!isDragging) {
           cakeRotation += 0.0072 + rotVelY;
           rotVelY *= 0.94;
         }
 
-        const tiltX = phase === 'countdown' ? 0 : cakeTilt;
-        const rotY = phase === 'countdown' ? 0 : cakeRotation;
+        const tiltX = (phase === 'countdown' || phase === 'text_seq') ? 0 : cakeTilt;
+        const rotY = (phase === 'countdown' || phase === 'text_seq') ? 0 : cakeRotation;
 
+        // 6) Ánh sáng nền cho số đếm ngược 3-2-1 và 4 dòng chữ hồng lộng lẫy
         if (phase === 'countdown' && currentDigit) {
-          const dtDigit = (now - digitAppearTime) / 1000;
+          const dtDigit = (now - textAppearTime) / 1000;
           const glowAlpha = Math.min(0.42, Math.max(0, (dtDigit - 0.12) * 1.4));
           if (glowAlpha > 0) {
             const scaleFactor = getScaleFactor();
@@ -2819,47 +3303,109 @@
             ctx.shadowColor = 'rgba(255, 130, 185, 0.9)';
             ctx.shadowBlur = 32;
             ctx.fillStyle = `rgba(255, 245, 250, ${glowAlpha})`;
-            ctx.fillText(currentDigit, width / 2, height * 0.555 + 12 * scaleFactor);
+            ctx.fillText(currentDigit, width / 2, getCenterY() + 12 * scaleFactor);
             ctx.restore();
           }
         }
 
-        // Tính vị trí lớp ảnh PHÍA SAU & lớp ảnh PHÍA TRƯỚC bánh kem
-        const orbitLayers = computeOrbitPhotos(now);
+        if (phase === 'text_seq' && currentGlowText) {
+          const dtWord = (now - textAppearTime) / 1000;
+          const shimmer = 0.85 + 0.15 * Math.sin(now * 0.007);
+          const glowAlpha = Math.min(0.5, Math.max(0, (dtWord - 0.14) * 1.35)) * shimmer;
+          if (glowAlpha > 0) {
+            ctx.save();
+            ctx.font = `700 ${currentGlowFontPx}px Quicksand, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = 'rgba(255, 45, 138, 0.98)';
+            ctx.shadowBlur = 38;
+            ctx.fillStyle = `rgba(255, 125, 188, ${glowAlpha})`;
+            ctx.fillText(currentGlowText, width / 2, getCenterY());
+            ctx.restore();
+          }
+        }
 
-        // 1) Vẽ nửa quỹ đạo phía sau & các bức ảnh đang đi vòng phía sau bánh kem
-        if (phase !== 'countdown') {
+        // 7) Đĩa chùm hạt xoáy phía dưới chân bánh kem trong lúc tụ bánh
+        if (portalDiscAlpha > 0.01 && (phase === 'portal_gather' || phase === 'cake')) {
+          const discGather = phase === 'portal_gather' ? Math.min(1, dtPhase / 1.05) : 1;
+          drawPortalDisc(now, 174, width < 640 ? 0.92 : 1.08, portalDiscAlpha, discGather);
+        }
+
+        // 8) Lớp ảnh quỹ đạo phía sau bánh kem
+        const orbitLayers = computeOrbitPhotos(now);
+        if (phase === 'cake' || phase === 'blown') {
           drawOrbitRing(false, cakeSolidAlpha);
           orbitLayers.back.forEach(item => drawSingleOrbitPhoto(item, now));
         }
 
-        // 2) Vẽ bánh kem 3D lộng lẫy ở trung tâm
-        if (phase !== 'countdown') {
+        // 9) Vẽ khối bánh kem 3D lộng lẫy
+        if (phase === 'portal_gather' || phase === 'cake' || phase === 'blown') {
           drawVolumetricCake(rotY, tiltX, cakeSolidAlpha, now);
         }
 
-        // Các hạt sáng định hình số 3-2-1 và phủ lấp lánh trên bánh kem
-        const particleOpacityScale = phase === 'countdown' ? 1 : (1 - cakeSolidAlpha * 0.65);
-        particles.forEach(p => {
-          const moveSpeed = phase === 'countdown' ? 0.16 : p.speed;
-          p.x += (p.tx - p.x) * moveSpeed;
-          p.y += (p.ty - p.y) * moveSpeed;
-          p.z += (p.tz - p.z) * moveSpeed;
+        // 10) Hệ thống hạt (đếm ngược / chữ hồng lung linh / tụ hoa-tuyết-mảnh màu thành bánh kem)
+        const particleOpacityScale = (phase === 'countdown' || phase === 'text_seq')
+          ? 1
+          : (phase === 'portal_gather' ? (1 - cakeSolidAlpha * 0.55) : (1 - cakeSolidAlpha * 0.65));
 
-          const proj = project3D(p.x, p.y, p.z, rotY, tiltX);
-          if (proj.scale <= 0) return;
+        const gatherElapsed = phase === 'portal_gather' && gatherStage === 1
+          ? Math.max(0, (now - phaseStartTime) / 1000 - 1.35)
+          : 0;
 
-          const twinkle = 0.85 + 0.15 * Math.sin(now * 0.004 + p.phase);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = twinkle * particleOpacityScale;
-          ctx.beginPath();
-          ctx.arc(proj.x, proj.y, Math.max(0.9, p.size * proj.scale), 0, Math.PI * 2);
-          ctx.fill();
-        });
-        ctx.globalAlpha = 1;
+        if (!(phase === 'portal_gather' && gatherStage === 0)) {
+          particles.forEach(p => {
+            if (phase === 'portal_gather') {
+              const pProg = Math.max(0, Math.min(1, (gatherElapsed - p.delayNorm * 1.45) / 1.9));
+              if (pProg <= 0.001) return;
+              // Bay xoắn ốc mượt mà từ chùm hạt phía dưới lên tạo thành bánh kem
+              const moveSpeed = 0.055 + pProg * 0.085;
+              const swirl = (1 - pProg) * 0.085;
+              const cx = p.x * Math.cos(swirl) - p.z * Math.sin(swirl);
+              const cz = p.x * Math.sin(swirl) + p.z * Math.cos(swirl);
+              p.x = cx + (p.tx - cx) * moveSpeed;
+              p.y += (p.ty - p.y) * moveSpeed;
+              p.z = cz + (p.tz - cz) * moveSpeed;
 
-        // Hạt ánh kim bay lượn quanh bánh kem
-        if (phase !== 'countdown') {
+              const proj = project3D(p.x, p.y, p.z, rotY, tiltX);
+              if (proj.scale <= 0) return;
+
+              const twinkle = 0.8 + 0.2 * Math.sin(now * 0.006 + p.phase);
+              ctx.globalAlpha = Math.min(1, pProg * 2.2) * twinkle * particleOpacityScale;
+              drawGatherParticle(p, proj, now, Math.min(1, pProg * 1.15));
+            } else {
+              const moveSpeed = (phase === 'countdown' || phase === 'text_seq') ? 0.16 : p.speed;
+              p.x += (p.tx - p.x) * moveSpeed;
+              p.y += (p.ty - p.y) * moveSpeed;
+              p.z += (p.tz - p.z) * moveSpeed;
+
+              const proj = project3D(p.x, p.y, p.z, rotY, tiltX);
+              if (proj.scale <= 0) return;
+
+              const twinkle = phase === 'text_seq'
+                ? (0.72 + 0.28 * Math.sin(now * 0.009 + p.phase))
+                : (0.85 + 0.15 * Math.sin(now * 0.004 + p.phase));
+
+              ctx.fillStyle = p.color;
+              ctx.globalAlpha = twinkle * particleOpacityScale;
+              ctx.beginPath();
+              ctx.arc(proj.x, proj.y, Math.max(0.9, p.size * proj.scale), 0, Math.PI * 2);
+              ctx.fill();
+
+              // Lấp lánh kim tuyến thêm cho chữ hồng
+              if (phase === 'text_seq' && p.size > 2.4 && twinkle > 0.94) {
+                const sr = 4.2 * proj.scale;
+                ctx.fillStyle = '#ffffff';
+                ctx.globalAlpha = 0.85;
+                ctx.fillRect(proj.x - sr, proj.y - 0.6, sr * 2, 1.2);
+                ctx.fillRect(proj.x - 0.6, proj.y - sr, 1.2, sr * 2);
+              }
+            }
+          });
+          ctx.globalAlpha = 1;
+        }
+
+        // 11) Hạt ánh kim bay lượn quanh bánh kem
+        if ((phase === 'cake' || phase === 'blown') && cakeSolidAlpha > 0.2) {
           orbitSparkles.forEach(sp => {
             sp.angle += sp.speed;
             const sx = Math.cos(sp.angle) * sp.radius;
@@ -2876,7 +3422,7 @@
           ctx.globalAlpha = 1;
         }
 
-        // Ngọn lửa nến lung linh & khói sau khi thổi
+        // 12) Ngọn lửa nến lung linh & khói sau khi thổi
         if (phase === 'cake' || phase === 'blown') {
           flames.forEach(f => {
             const proj = project3D(f.x, f.y, f.z, rotY, tiltX);
@@ -2920,8 +3466,8 @@
           });
         }
 
-        // 3) Vẽ nửa quỹ đạo phía trước & các bức ảnh đang vòng qua trước mặt bánh kem
-        if (phase !== 'countdown') {
+        // 13) Lớp ảnh quỹ đạo phía trước bánh kem
+        if (phase === 'cake' || phase === 'blown') {
           drawOrbitRing(true, cakeSolidAlpha);
           orbitLayers.front.forEach(item => drawSingleOrbitPhoto(item, now));
         }
@@ -2986,23 +3532,22 @@
         animId = requestAnimationFrame(render);
       }
 
-      /* TÌM BỨC ẢNH QUỸ ĐẠO DƯỚI CON TRỎ (ƯU TIÊN ẢNH GẦN NHẤT) */
+      /* TÌM BỨC ẢNH QUỸ ĐẠO DƯỚI CON TRỎ */
       function hitTestOrbitPhoto(px, py) {
-        if (phase === 'countdown' || cakeSolidAlpha < 0.3) return -1;
+        if ((phase !== 'cake' && phase !== 'blown') || cakeSolidAlpha < 0.3) return -1;
         const candidates = orbitPhotos
           .filter(p => p.hitBox)
           .sort((a, b) => a.hitBox.z - b.hitBox.z);
 
         const scaleFactor = getScaleFactor();
         const cakeCenterX = width / 2;
-        const cakeCenterY = height * 0.555;
+        const cakeCenterY = getCenterY();
         const inCakeBody = Math.abs(px - cakeCenterX) < 145 * scaleFactor &&
                            py > cakeCenterY - 125 * scaleFactor &&
                            py < cakeCenterY + 125 * scaleFactor;
 
         for (const p of candidates) {
           const b = p.hitBox;
-          // Nếu ảnh đang bị thân bánh kem che khuất ở điểm bấm thì bỏ qua
           if (b.z > 0 && inCakeBody) continue;
           if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) {
             return p.idx;
@@ -3016,13 +3561,19 @@
         countdownTimers = [];
       }
 
+      /* BƯỚC 1: SAU KHI NHẬP PASS -> HIỆN CHÙM HẠT XOÁY + NÚT "Bấm vô đây nè An" */
       function startSequence() {
         clearTimers();
         running = true;
-        phase = 'countdown';
+        phase = 'intro_cluster';
+        phaseStartTime = performance.now();
+        introClicked = false;
         currentDigit = null;
-        bgProgress = 0;
+        currentGlowText = null;
+        pinkCurtainProgress = 0;
         cakeSolidAlpha = 0;
+        portalDiscAlpha = 0;
+        gatherStage = 0;
         cakeTilt = 0.34;
         orbitAngle = 0;
         rotVelY = 0;
@@ -3031,39 +3582,108 @@
         resize();
         initParticles();
 
-        canvas.classList.add('active');
+        canvas.classList.add('active', 'intro-clickable');
         document.getElementById('birthday-heading').classList.remove('visible');
         document.getElementById('blow-btn').classList.remove('visible');
+
+        const introBtn = document.getElementById('intro-tap-btn');
+        introBtn.classList.remove('visible');
+        countdownTimers.push(setTimeout(() => {
+          if (phase === 'intro_cluster' && !introClicked) {
+            introBtn.classList.add('visible');
+          }
+        }, 950));
+
+        cancelAnimationFrame(animId);
+        animId = requestAnimationFrame(render);
+      }
+
+      /* BƯỚC 2 -> 3 -> 4: KHI BẤM VÀO "Bấm vô đây nè An" (HOẶC CHÙM HẠT) */
+      function triggerStartFromCluster() {
+        if (phase !== 'intro_cluster' || introClicked) return;
+        introClicked = true;
+        clearTimers();
+
+        // Ẩn ngay nút "Bấm vô đây nè An" để không vướng chỗ
+        document.getElementById('intro-tap-btn').classList.remove('visible');
+        canvas.classList.remove('intro-clickable');
+        SoundEngine.playUnlockMagic();
+
+        // Chuyển sang màn đếm ngược 3 - 2 - 1 (giữ nguyên nền tối + hạt trắng rơi như tuyết)
+        phase = 'countdown';
+        phaseStartTime = performance.now();
+
+        // Đặt các hạt tụ nhẹ ở giữa rồi bung thành số 3
+        particles.forEach(p => {
+          const a = Math.random() * Math.PI * 2;
+          const r = Math.random() * 90;
+          p.x = Math.cos(a) * r;
+          p.y = Math.sin(a) * r;
+          p.z = (Math.random() - 0.5) * 60;
+        });
 
         countdownTimers.push(setTimeout(() => {
           assignDigit('3');
           SoundEngine.playCountdownTick(3);
-        }, 300));
+        }, 250));
 
         countdownTimers.push(setTimeout(() => {
           assignDigit('2');
           SoundEngine.playCountdownTick(2);
-        }, 2300));
+        }, 2100));
 
         countdownTimers.push(setTimeout(() => {
           assignDigit('1');
           SoundEngine.playCountdownTick(1);
-        }, 4300));
+        }, 3950));
 
-        countdownTimers.push(setTimeout(() => {
-          phase = 'cake';
-          assignCake();
-          SoundEngine.playCelebrationChime();
-          document.getElementById('birthday-heading').classList.add('visible');
+        // Tiếp nối ngay bằng 4 dòng chữ hồng siêu lung linh như video 12s
+        const pinkWords = ['Chúc mừng', 'sinh nhật', 'Thùy An', '14/02/2027'];
+        const wordStartMs = 5800;
+        const wordGapMs = 2250;
 
+        pinkWords.forEach((word, idx) => {
           countdownTimers.push(setTimeout(() => {
-            canBlow = true;
-            document.getElementById('blow-btn').classList.add('visible');
-          }, 1500));
-        }, 6300));
+            phase = 'text_seq';
+            assignPinkText(word);
+            SoundEngine.playWordSparkle(idx);
+          }, wordStartMs + idx * wordGapMs));
+        });
 
-        cancelAnimationFrame(animId);
-        animId = requestAnimationFrame(render);
+        // Sau 4 dòng chữ hồng -> tự động mở không gian đen với chùm hạt phía dưới & gộp dần thành bánh kem
+        const portalStartMs = wordStartMs + pinkWords.length * wordGapMs + 250;
+        countdownTimers.push(setTimeout(() => {
+          phase = 'portal_gather';
+          phaseStartTime = performance.now();
+          gatherStage = 0;
+          portalDiscAlpha = 0.05;
+          pinkCurtainProgress = 0;
+          cakeSolidAlpha = 0;
+          currentDigit = null;
+          currentGlowText = null;
+          initPortalDisc();
+          preparePortalGatherParticles();
+          SoundEngine.playCelebrationChime();
+
+          // Sau 1.35s cho chùm hạt xoáy dưới hiện rõ -> tự động bay lên gộp hoa, tuyết, mảnh màu thành bánh kem
+          // Đồng thời nền đen chuyển dần sang nền hồng từ trên xuống & cánh hoa rơi dày xuống
+          countdownTimers.push(setTimeout(() => {
+            gatherStage = 1;
+            SoundEngine.playUnlockMagic();
+          }, 1350));
+
+          // Hoàn tất quá trình tụ bánh -> Hiện đầy đủ bánh kem, tiêu đề, quỹ đạo 10 ảnh & nút thổi nến
+          countdownTimers.push(setTimeout(() => {
+            phase = 'cake';
+            SoundEngine.playCelebrationChime();
+            document.getElementById('birthday-heading').classList.add('visible');
+
+            countdownTimers.push(setTimeout(() => {
+              canBlow = true;
+              document.getElementById('blow-btn').classList.add('visible');
+            }, 1500));
+          }, 5600));
+        }, portalStartMs));
       }
 
       function triggerBlowCandles() {
@@ -3097,9 +3717,15 @@
         }, 1450));
       }
 
-      /* TƯƠNG TÁC: BẤM ẢNH PHÓNG TO / KÉO XOAY BÁNH / BẤM CHỖ TRỐNG BẮN PHÁO HOA */
+      /* TƯƠNG TÁC: BẤM CHÙM HẠT MỞ MÀN / BẤM ẢNH PHÓNG TO / KÉO XOAY BÁNH / BẮN PHÁO HOA */
       function onPointerDown(e) {
-        if (!running || phase === 'countdown') return;
+        if (!running) return;
+        if (phase === 'intro_cluster') {
+          triggerStartFromCluster();
+          return;
+        }
+        if (phase !== 'cake' && phase !== 'blown') return;
+
         isDragging = true;
         dragMoved = false;
         dragStartX = lastPointerX = e.clientX;
@@ -3112,7 +3738,7 @@
       }
 
       function onPointerMove(e) {
-        if (!running || phase === 'countdown') return;
+        if (!running || (phase !== 'cake' && phase !== 'blown')) return;
 
         if (!isDragging) {
           const hit = hitTestOrbitPhoto(e.clientX, e.clientY);
@@ -3143,7 +3769,6 @@
           try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
         }
 
-        // Nếu chỉ chạm/bấm nhanh (không kéo xoay)
         if (!dragMoved && running) {
           const hitIdx = hitTestOrbitPhoto(e.clientX, e.clientY);
           if (hitIdx !== -1) {
@@ -3161,7 +3786,8 @@
         isDragging = false;
         hoveredPhotoIdx = -1;
         cancelAnimationFrame(animId);
-        canvas.classList.remove('active', 'dragging', 'hovering-photo');
+        document.getElementById('intro-tap-btn').classList.remove('visible');
+        canvas.classList.remove('active', 'dragging', 'hovering-photo', 'intro-clickable');
       }
 
       canvas.addEventListener('pointerdown', onPointerDown);
@@ -3170,7 +3796,7 @@
       canvas.addEventListener('pointercancel', onPointerUp);
       window.addEventListener('resize', () => { if (running) resize(); });
 
-      return { startSequence, triggerBlowCandles, stop };
+      return { startSequence, triggerStartFromCluster, triggerBlowCandles, stop };
     })();
 
     /* ==========================================================================
@@ -3250,6 +3876,7 @@
     const passError = document.getElementById('pass-error');
     const reopenLetterBtn = document.getElementById('reopen-letter-btn');
     const blowBtn = document.getElementById('blow-btn');
+    const introTapBtn = document.getElementById('intro-tap-btn');
 
     function updatePassDisplay() {
       if (enteredPass.length === 0) {
@@ -3305,6 +3932,11 @@
     document.getElementById('btn-delete').addEventListener('click', deleteDigit);
     document.getElementById('btn-submit').addEventListener('click', submitPassword);
 
+    introTapBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      Scene2.triggerStartFromCluster();
+    });
+
     blowBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       Scene2.triggerBlowCandles();
@@ -3337,6 +3969,7 @@
       reopenLetterBtn.classList.remove('visible');
       document.getElementById('birthday-heading').classList.remove('visible');
       blowBtn.classList.remove('visible');
+      introTapBtn.classList.remove('visible');
       Scene2.stop();
       enteredPass = '';
       updatePassDisplay();
