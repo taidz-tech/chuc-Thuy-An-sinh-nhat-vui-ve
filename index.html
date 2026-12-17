@@ -75,7 +75,7 @@
     .audio-btn {
       position: fixed;
       top: 18px;
-      right: 18px;
+      left: 18px;
       z-index: 100;
       width: 46px;
       height: 46px;
@@ -1048,6 +1048,156 @@
     }
 
     /* ==========================================================================
+       6.5. QUẢ CẦU PHA LÊ ĐÈN NGỦ & CHẾ ĐỘ ÁNH SÁNG NỀN
+       ========================================================================== */
+    .crystal-lamp-widget {
+      position: fixed;
+      left: clamp(14px, 3.2vw, 52px);
+      top: 56%;
+      transform: translateY(-50%) scale(0.84);
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 1.05s ease,
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .crystal-lamp-widget.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .crystal-lamp-stage {
+      width: 176px;
+      height: 214px;
+      position: relative;
+      pointer-events: none;
+      filter: drop-shadow(0 14px 22px rgba(10, 4, 14, 0.38));
+    }
+
+    .crystal-lamp-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lamp-toggle-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.8px solid rgba(255, 240, 200, 0.85);
+      background: linear-gradient(135deg, #ffd46b 0%, #f59e2d 52%, #e07b24 100%);
+      color: #fffdf7;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      box-shadow:
+        0 6px 22px rgba(255, 175, 55, 0.55),
+        0 0 0 4px rgba(255, 224, 145, 0.28),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65);
+      text-shadow: 0 1px 3px rgba(120, 56, 8, 0.45);
+      transition: transform 0.22s ease, box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .lamp-toggle-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -85%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-24deg);
+      animation: btnShine 3.1s ease-in-out infinite;
+    }
+
+    .lamp-toggle-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow:
+        0 10px 28px rgba(255, 180, 60, 0.72),
+        0 0 0 6px rgba(255, 228, 155, 0.42),
+        inset 0 2px 8px rgba(255, 255, 255, 0.8);
+    }
+
+    .lamp-toggle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .lamp-toggle-btn:not(.is-on) {
+      border-color: rgba(255, 255, 255, 0.92);
+      background: linear-gradient(135deg, #ff96be 0%, #f06599 55%, #d64e83 100%);
+      box-shadow:
+        0 6px 20px rgba(240, 101, 153, 0.38),
+        0 0 0 4px rgba(255, 200, 222, 0.42),
+        inset 0 2px 6px rgba(255, 255, 255, 0.6);
+      text-shadow: 0 1px 3px rgba(140, 24, 68, 0.35);
+    }
+
+    .lamp-btn-orb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fffbe0;
+      box-shadow: 0 0 10px #fff6b0, 0 0 16px #ffbe3b;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .lamp-toggle-btn:not(.is-on) .lamp-btn-orb {
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: none;
+    }
+
+    .lamp-btn-spark {
+      color: #fff7cf;
+      font-size: 13px;
+      animation: iconWiggle 1.9s ease-in-out infinite;
+    }
+
+    /* Giữ tiêu đề & nút loa nổi bật rõ đẹp khi đèn quả cầu bật (nền dịu tối) */
+    body.lamp-night-mode .birthday-heading::before {
+      background: radial-gradient(ellipse at center, rgba(255, 190, 220, 0.24) 0%, rgba(255, 150, 195, 0.08) 54%, rgba(0, 0, 0, 0) 76%);
+    }
+
+    body.lamp-night-mode .birthday-heading-text {
+      background: linear-gradient(
+        110deg,
+        #ffe0ef 0%,
+        #ff9ac6 24%,
+        #fff4c2 50%,
+        #ff9ac6 76%,
+        #ffe0ef 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter:
+        drop-shadow(0 2px 10px rgba(255, 120, 180, 0.55))
+        drop-shadow(0 0 22px rgba(255, 210, 130, 0.35));
+    }
+
+    body.lamp-night-mode .audio-btn {
+      background: rgba(45, 20, 42, 0.52);
+      border-color: rgba(255, 210, 232, 0.55);
+      color: #ffd38a;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
        7. RESPONSIVE DESIGN (MOBILE & TABLET)
        ========================================================================== */
     @media (max-width: 640px) {
@@ -1125,6 +1275,29 @@
 
       .signature-name {
         font-size: 40px;
+      }
+      .crystal-lamp-widget {
+        left: 8px;
+        top: auto;
+        bottom: 78px;
+        transform: scale(0.84);
+        transform-origin: left bottom;
+        gap: 5px;
+      }
+
+      .crystal-lamp-widget.visible {
+        transform: scale(1);
+      }
+
+      .crystal-lamp-stage {
+        width: 108px;
+        height: 132px;
+      }
+
+      .lamp-toggle-btn {
+        padding: 6px 11px;
+        font-size: 11px;
+        gap: 5px;
       }
     }
   </style>
@@ -1222,6 +1395,17 @@
       <span class="cute-blow-icon">🕯️</span>
       <span>Thổi nến đi nè</span>
       <span class="cute-blow-icon">✨</span>
+    </button>
+  </div>
+  <!-- QUẢ CẦU PHA LÊ ĐÈN NGỦ (BÊN TRÁI BÁNH KEM) -->
+  <div id="crystal-lamp-widget" class="crystal-lamp-widget" aria-label="Quả cầu pha lê đèn ngủ">
+    <div class="crystal-lamp-stage">
+      <canvas id="crystal-lamp-canvas" width="352" height="428"></canvas>
+    </div>
+    <button id="lamp-toggle-btn" class="lamp-toggle-btn is-on" type="button">
+      <span class="lamp-btn-orb"></span>
+      <span id="lamp-btn-label">Tắt đèn cầu</span>
+      <span class="lamp-btn-spark">✦</span>
     </button>
   </div>
 
@@ -1860,7 +2044,475 @@
 
       return { open, close, isOpen: () => isOpen };
     })();
+    /* ==========================================================================
+       MODULE 3.5: QUẢ CẦU PHA LÊ ĐÈN NGỦ 3D (PRE-RENDERED CHO 60FPS MƯỢT MÀ)
+       ========================================================================== */
+    const CrystalLamp = (() => {
+      const widget = document.getElementById('crystal-lamp-widget');
+      const canvas = document.getElementById('crystal-lamp-canvas');
+      const ctx = canvas.getContext('2d');
+      const toggleBtn = document.getElementById('lamp-toggle-btn');
+      const labelEl = document.getElementById('lamp-btn-label');
 
+      const W = 352;
+      const H = 428;
+      let isOn = true;
+      let isVisible = false;
+      let glowLevel = 1;
+      let animId = null;
+      let spritesReady = false;
+
+      const offOn = document.createElement('canvas');
+      const offOff = document.createElement('canvas');
+      offOn.width = offOff.width = W;
+      offOn.height = offOff.height = H;
+
+      // Hạt lấp lánh nhẹ trong quả cầu khi bật đèn
+      const sparkles = Array.from({ length: 16 }, () => {
+        const a = Math.random() * Math.PI * 2;
+        const r = Math.random() * 88;
+        return {
+          x: W / 2 + Math.cos(a) * r,
+          y: 168 + Math.sin(a) * r,
+          phase: Math.random() * Math.PI * 2,
+          speed: 2.2 + Math.random() * 2.5,
+          size: 1.5 + Math.random() * 2.2
+        };
+      });
+
+      function drawStar(c, x, y, r, color) {
+        c.save();
+        c.fillStyle = color;
+        c.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a1 = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+          const a2 = a1 + Math.PI / 5;
+          if (i === 0) c.moveTo(x + Math.cos(a1) * r, y + Math.sin(a1) * r);
+          else c.lineTo(x + Math.cos(a1) * r, y + Math.sin(a1) * r);
+          c.lineTo(x + Math.cos(a2) * r * 0.44, y + Math.sin(a2) * r * 0.44);
+        }
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
+
+      function renderSnapshot(c, lit) {
+        c.clearRect(0, 0, W, H);
+        const cx = W / 2;
+        const cy = 172;
+        const R = 114;
+
+        // 1. Vầng sáng vàng ấm tỏa ra xung quanh khi bật đèn
+        if (lit) {
+          const halo = c.createRadialGradient(cx, cy, R * 0.25, cx, cy, R * 1.58);
+          halo.addColorStop(0, 'rgba(255, 212, 102, 0.46)');
+          halo.addColorStop(0.55, 'rgba(255, 170, 56, 0.2)');
+          halo.addColorStop(1, 'rgba(255, 150, 40, 0)');
+          c.fillStyle = halo;
+          c.beginPath();
+          c.arc(cx, cy, R * 1.58, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // 2. ĐẾ GỖ HÌNH TRỤ (đúng cấu trúc ảnh & video)
+        const baseTopY = 282;
+        const baseBotY = 352;
+        const baseRx = 104;
+        const baseRy = 22;
+
+        // Bóng mềm dưới đáy đế gỗ
+        const sh = c.createRadialGradient(cx, baseBotY + 8, 22, cx, baseBotY + 8, baseRx * 1.32);
+        sh.addColorStop(0, 'rgba(18, 8, 12, 0.5)');
+        sh.addColorStop(1, 'rgba(18, 8, 12, 0)');
+        c.fillStyle = sh;
+        c.beginPath();
+        c.ellipse(cx, baseBotY + 8, baseRx * 1.32, baseRy * 1.38, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Nút/giắc nhỏ ở cạnh phải đế gỗ (giống ảnh mẫu)
+        c.fillStyle = lit ? '#e8dcc8' : '#c8bca8';
+        c.beginPath();
+        c.roundRect(cx + baseRx - 4, baseTopY + 34, 15, 10, 4);
+        c.fill();
+        c.strokeStyle = 'rgba(95, 68, 42, 0.45)';
+        c.lineWidth = 1.2;
+        c.stroke();
+
+        // Thân trụ gỗ tự nhiên
+        const woodGrad = c.createLinearGradient(cx - baseRx, baseTopY, cx + baseRx, baseTopY);
+        if (lit) {
+          woodGrad.addColorStop(0, '#9a7750');
+          woodGrad.addColorStop(0.22, '#e2c499');
+          woodGrad.addColorStop(0.52, '#f0d8b2');
+          woodGrad.addColorStop(0.8, '#cea879');
+          woodGrad.addColorStop(1, '#8b6842');
+        } else {
+          woodGrad.addColorStop(0, '#806244');
+          woodGrad.addColorStop(0.25, '#c2a37e');
+          woodGrad.addColorStop(0.55, '#cfb28e');
+          woodGrad.addColorStop(0.82, '#ad8d68');
+          woodGrad.addColorStop(1, '#705439');
+        }
+        c.fillStyle = woodGrad;
+        c.beginPath();
+        c.ellipse(cx, baseBotY, baseRx, baseRy, 0, 0, Math.PI);
+        c.lineTo(cx - baseRx, baseTopY);
+        c.ellipse(cx, baseTopY, baseRx, baseRy, 0, Math.PI, 0, true);
+        c.closePath();
+        c.fill();
+
+        // Vân gỗ dọc mảnh tự nhiên
+        c.save();
+        c.beginPath();
+        c.ellipse(cx, baseBotY, baseRx, baseRy, 0, 0, Math.PI);
+        c.lineTo(cx - baseRx, baseTopY);
+        c.ellipse(cx, baseTopY, baseRx, baseRy, 0, Math.PI, 0, true);
+        c.closePath();
+        c.clip();
+        for (let i = -96; i <= 96; i += 9) {
+          c.strokeStyle = i % 18 === 0 ? 'rgba(110, 76, 40, 0.16)' : 'rgba(255, 240, 210, 0.14)';
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(cx + i, baseTopY - 12);
+          c.quadraticCurveTo(cx + i + Math.sin(i) * 3, (baseTopY + baseBotY) * 0.5, cx + i, baseBotY + 24);
+          c.stroke();
+        }
+        c.restore();
+
+        // Mặt trên đế gỗ
+        const topWood = c.createRadialGradient(cx, baseTopY, 8, cx, baseTopY, baseRx);
+        if (lit) {
+          topWood.addColorStop(0, '#fff7cc');
+          topWood.addColorStop(0.38, '#f8db9e');
+          topWood.addColorStop(0.85, '#dfbe8f');
+          topWood.addColorStop(1, '#b89265');
+        } else {
+          topWood.addColorStop(0, '#c8ac88');
+          topWood.addColorStop(0.75, '#bfa07a');
+          topWood.addColorStop(1, '#947553');
+        }
+        c.fillStyle = topWood;
+        c.beginPath();
+        c.ellipse(cx, baseTopY, baseRx, baseRy, 0, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = 'rgba(255, 244, 220, 0.45)';
+        c.lineWidth = 1.3;
+        c.stroke();
+
+        // Nguồn đèn LED tròn ngay tâm mặt gỗ
+        if (lit) {
+          const led = c.createRadialGradient(cx, baseTopY - 1, 2, cx, baseTopY - 1, 44);
+          led.addColorStop(0, '#ffffff');
+          led.addColorStop(0.35, '#ffe378');
+          led.addColorStop(0.7, 'rgba(255, 168, 42, 0.72)');
+          led.addColorStop(1, 'rgba(255, 145, 20, 0)');
+          c.fillStyle = led;
+          c.beginPath();
+          c.ellipse(cx, baseTopY - 1, 44, 13, 0, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // 3. QUẢ CẦU PHA LÊ TRONG SUỐT
+        c.save();
+        c.beginPath();
+        c.arc(cx, cy, R, 0, Math.PI * 2);
+        c.clip();
+
+        // Nền khối thủy tinh có chiều sâu 3D
+        const glassBg = c.createRadialGradient(cx - 28, cy - 34, 10, cx, cy, R);
+        if (lit) {
+          glassBg.addColorStop(0, 'rgba(255, 248, 228, 0.24)');
+          glassBg.addColorStop(0.52, 'rgba(34, 24, 32, 0.46)');
+          glassBg.addColorStop(0.84, 'rgba(20, 14, 24, 0.66)');
+          glassBg.addColorStop(1, 'rgba(255, 232, 180, 0.34)');
+        } else {
+          glassBg.addColorStop(0, 'rgba(255, 255, 255, 0.56)');
+          glassBg.addColorStop(0.58, 'rgba(225, 234, 245, 0.34)');
+          glassBg.addColorStop(0.88, 'rgba(170, 185, 205, 0.42)');
+          glassBg.addColorStop(1, 'rgba(255, 255, 255, 0.65)');
+        }
+        c.fillStyle = glassBg;
+        c.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        // Chỏm phản xạ vàng rực ở ĐỈNH CẦU & hắt LED ở ĐÁY CẦU (y hệt ảnh & video)
+        if (lit) {
+          const topGlow = c.createRadialGradient(cx, cy - R + 16, 4, cx, cy - R + 16, 62);
+          topGlow.addColorStop(0, '#fff7ba');
+          topGlow.addColorStop(0.42, 'rgba(255, 196, 42, 0.94)');
+          topGlow.addColorStop(0.75, 'rgba(232, 138, 12, 0.42)');
+          topGlow.addColorStop(1, 'rgba(232, 138, 12, 0)');
+          c.fillStyle = topGlow;
+          c.beginPath();
+          c.ellipse(cx, cy - R + 18, 56, 28, 0, 0, Math.PI * 2);
+          c.fill();
+
+          const topCap = c.createLinearGradient(cx, cy - R, cx, cy - R + 32);
+          topCap.addColorStop(0, '#ffdf6b');
+          topCap.addColorStop(0.55, '#ffb81c');
+          topCap.addColorStop(1, 'rgba(230, 140, 10, 0.15)');
+          c.fillStyle = topCap;
+          c.beginPath();
+          c.ellipse(cx, cy - R + 10, 44, 16, 0, 0, Math.PI * 2);
+          c.fill();
+
+          // Ánh vàng hắt ngược từ đáy cầu lên bánh kem
+          const botGlow = c.createRadialGradient(cx, cy + R - 10, 4, cx, cy + R - 10, 74);
+          botGlow.addColorStop(0, 'rgba(255, 245, 185, 0.95)');
+          botGlow.addColorStop(0.45, 'rgba(255, 188, 62, 0.52)');
+          botGlow.addColorStop(1, 'rgba(255, 160, 40, 0)');
+          c.fillStyle = botGlow;
+          c.beginPath();
+          c.ellipse(cx, cy + R - 10, 66, 30, 0, 0, Math.PI * 2);
+          c.fill();
+
+          // 2 điểm tán sắc cầu vồng xanh-cam siêu nhỏ sát đế giống video
+          c.fillStyle = 'rgba(115, 195, 255, 0.72)';
+          c.beginPath();
+          c.arc(cx - 28, cy + R - 11, 3.2, 0, Math.PI * 2);
+          c.arc(cx + 28, cy + R - 11, 3.2, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // 4. KHỐI KHẮC LASER 3D BÊN TRONG (HƯỚNG THẲNG RA MÀN HÌNH)
+        c.save();
+        if (lit) {
+          c.shadowColor = 'rgba(255, 224, 145, 0.92)';
+          c.shadowBlur = 12;
+        }
+        const engraveMain = lit ? 'rgba(255, 252, 242, 0.94)' : 'rgba(248, 250, 255, 0.56)';
+        const engraveMid = lit ? 'rgba(242, 232, 214, 0.76)' : 'rgba(215, 224, 236, 0.42)';
+        const engraveEdge = lit ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.62)';
+
+        // 4a. Đĩa bánh & bánh kem 2 tầng khắc laser
+        const plateY = cy + 68;
+        c.fillStyle = engraveMid;
+        c.beginPath();
+        c.ellipse(cx, plateY, 74, 13, 0, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = engraveEdge;
+        c.lineWidth = 1.6;
+        c.stroke();
+
+        // Viền sò kem quanh đĩa
+        c.fillStyle = engraveMain;
+        for (let i = 0; i < 15; i++) {
+          const t = (i / 14) * Math.PI;
+          const sx = cx - Math.cos(t) * 65;
+          const sy = plateY + Math.sin(t) * 9 - 2;
+          c.beginPath();
+          c.arc(sx, sy, 4.8, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // Tầng 1 bánh khắc laser
+        const t1Top = cy + 28;
+        const t1Bot = plateY - 2;
+        const t1Grad = c.createLinearGradient(cx - 56, t1Top, cx + 56, t1Top);
+        t1Grad.addColorStop(0, engraveMid);
+        t1Grad.addColorStop(0.5, engraveMain);
+        t1Grad.addColorStop(1, engraveMid);
+        c.fillStyle = t1Grad;
+        c.beginPath();
+        c.ellipse(cx, t1Bot, 56, 10, 0, 0, Math.PI);
+        c.lineTo(cx - 56, t1Top);
+        c.ellipse(cx, t1Top, 56, 10, 0, Math.PI, 0, true);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = engraveEdge;
+        c.beginPath();
+        c.ellipse(cx, t1Top, 56, 10, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Họa tiết dây lượn khắc trên tầng 1
+        c.strokeStyle = lit ? 'rgba(180, 155, 120, 0.48)' : 'rgba(150, 165, 185, 0.35)';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        for (let x = -48; x <= 48; x += 4) {
+          const wy = t1Top + 19 + Math.sin(x * 0.22) * 5;
+          if (x === -48) c.moveTo(cx + x, wy);
+          else c.lineTo(cx + x, wy);
+        }
+        c.stroke();
+
+        // Kem sò viền tầng 1
+        c.fillStyle = engraveMain;
+        for (let i = 0; i < 11; i++) {
+          const t = (i / 10) * Math.PI;
+          c.beginPath();
+          c.arc(cx - Math.cos(t) * 48, t1Top + Math.sin(t) * 7, 4.2, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // Tầng 2 bánh khắc laser
+        const t2Top = cy + 2;
+        const t2Bot = t1Top - 1;
+        c.fillStyle = t1Grad;
+        c.beginPath();
+        c.ellipse(cx, t2Bot, 35, 7.5, 0, 0, Math.PI);
+        c.lineTo(cx - 35, t2Top);
+        c.ellipse(cx, t2Top, 35, 7.5, 0, Math.PI, 0, true);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = engraveEdge;
+        c.beginPath();
+        c.ellipse(cx, t2Top, 35, 7.5, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Hạt laser li ti tạo cảm giác điêu khắc thủy tinh 3D
+        c.fillStyle = lit ? 'rgba(255, 255, 255, 0.72)' : 'rgba(255, 255, 255, 0.45)';
+        for (let i = 0; i < 65; i++) {
+          const rx = cx + (Math.random() - 0.5) * 96;
+          const ry = t2Top + Math.random() * (plateY - t2Top);
+          c.fillRect(rx, ry, 1.3, 1.3);
+        }
+
+        // 7 cây nến nhỏ có sao trên đỉnh
+        const candleOffsets = [-38, -24, -12, 0, 12, 24, 38];
+        candleOffsets.forEach((dx, idx) => {
+          const onTier2 = Math.abs(dx) <= 24;
+          const cBot = onTier2 ? t2Top + 1 : t1Top + 1;
+          const cTop = cBot - (idx === 3 ? 21 : 16);
+          c.strokeStyle = engraveEdge;
+          c.lineWidth = 2.1;
+          c.beginPath();
+          c.moveTo(cx + dx, cBot);
+          c.lineTo(cx + dx, cTop);
+          c.stroke();
+          drawStar(c, cx + dx, cTop - 4.5, 3.8, engraveEdge);
+        });
+
+        // 4b. Chữ khắc laser "Happy Birthday ♥" hướng thẳng ra ngoài
+        c.fillStyle = engraveEdge;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.font = '700 32px "Dancing Script", "Charm", cursive';
+        c.fillText('Happy', cx - 2, cy - 58);
+        c.font = '700 35px "Dancing Script", "Charm", cursive';
+        c.fillText('Birthday', cx - 5, cy - 28);
+
+        // Trái tim nhỏ bên phải chữ Birthday giống mẫu
+        const hx = cx + 57;
+        const hy = cy - 35;
+        c.strokeStyle = engraveEdge;
+        c.lineWidth = 1.9;
+        c.beginPath();
+        c.moveTo(hx, hy + 5);
+        c.bezierCurveTo(hx - 8, hy - 1, hx - 7, hy - 9, hx, hy - 4);
+        c.bezierCurveTo(hx + 7, hy - 9, hx + 8, hy - 1, hx, hy + 5);
+        c.stroke();
+
+        // Các ngôi sao nhỏ bao quanh chữ và bánh
+        const starPts = [
+          [-64, -22, 4.5], [-54, -4, 3.6], [-45, -48, 3.2],
+          [56, -54, 3.4], [64, -14, 4.6], [54, 4, 3.6],
+          [-68, 12, 3.0], [70, 10, 3.2]
+        ];
+        starPts.forEach(([sx, sy, sr]) => drawStar(c, cx + sx, cy + sy, sr, engraveEdge));
+        c.restore();
+
+        // 5. Ánh phản quang thủy tinh bóng loáng
+        c.strokeStyle = lit ? 'rgba(255, 255, 255, 0.5)' : 'rgba(255, 255, 255, 0.72)';
+        c.lineWidth = 5;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(cx, cy, R - 10, Math.PI * 1.12, Math.PI * 1.42);
+        c.stroke();
+
+        c.strokeStyle = lit ? 'rgba(255, 245, 230, 0.28)' : 'rgba(255, 255, 255, 0.45)';
+        c.lineWidth = 3;
+        c.beginPath();
+        c.arc(cx, cy, R - 8, Math.PI * -0.15, Math.PI * 0.18);
+        c.stroke();
+
+        c.restore(); // kết thúc clip quả cầu
+
+        // Viền pha lê ngoài sắc nét
+        c.strokeStyle = lit ? 'rgba(255, 236, 185, 0.62)' : 'rgba(255, 255, 255, 0.85)';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.arc(cx, cy, R, 0, Math.PI * 2);
+        c.stroke();
+      }
+
+      function ensureSprites() {
+        if (spritesReady) return;
+        spritesReady = true;
+        renderSnapshot(offOn.getContext('2d'), true);
+        renderSnapshot(offOff.getContext('2d'), false);
+      }
+
+      function syncUI() {
+        toggleBtn.classList.toggle('is-on', isOn);
+        labelEl.textContent = isOn ? 'Tắt đèn cầu' : 'Bật đèn cầu';
+        document.body.classList.toggle('lamp-night-mode', isVisible && isOn);
+      }
+
+      function loop(now) {
+        if (!isVisible) return;
+        ensureSprites();
+
+        const target = isOn ? 1 : 0;
+        glowLevel += (target - glowLevel) * 0.1;
+
+        ctx.clearRect(0, 0, W, H);
+        if (glowLevel < 0.995) {
+          ctx.globalAlpha = 1;
+          ctx.drawImage(offOff, 0, 0);
+        }
+        if (glowLevel > 0.005) {
+          ctx.globalAlpha = glowLevel;
+          ctx.drawImage(offOn, 0, 0);
+        }
+
+        // Hạt lấp lánh nhẹ bên trong cầu khi đèn sáng
+        if (glowLevel > 0.15) {
+          sparkles.forEach(sp => {
+            const tw = 0.25 + 0.75 * Math.sin(now * 0.001 * sp.speed + sp.phase);
+            ctx.globalAlpha = glowLevel * tw * 0.85;
+            ctx.fillStyle = '#fff9d6';
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+        ctx.globalAlpha = 1;
+        animId = requestAnimationFrame(loop);
+      }
+
+      function show(defaultOn = true) {
+        isOn = defaultOn;
+        isVisible = true;
+        glowLevel = isOn ? 1 : 0;
+        spritesReady = false; // Vẽ lại khi font Google đã load chắc chắn
+        ensureSprites();
+        widget.classList.add('visible');
+        syncUI();
+        cancelAnimationFrame(animId);
+        animId = requestAnimationFrame(loop);
+      }
+
+      function hide() {
+        isVisible = false;
+        widget.classList.remove('visible');
+        document.body.classList.remove('lamp-night-mode');
+        cancelAnimationFrame(animId);
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isOn = !isOn;
+        SoundEngine.playPhotoChime();
+        syncUI();
+      });
+
+      return {
+        show,
+        hide,
+        isOn: () => isVisible && isOn
+      };
+    })();
     /* ==========================================================================
        MODULE 4: SCENE 2 & 3 — INTRO CLUSTER, COUNTDOWN + PINK TEXT, PORTAL GATHER,
                  GRAND 3D CAKE & 10 ORBITING PHOTOS
@@ -1881,8 +2533,12 @@
       // Tiến độ nền hồng quét từ trên xuống (0: nền đen -> 1: nền hồng rực rỡ)
       let pinkCurtainProgress = 0;
       let cakeSolidAlpha = 0;
+      let cakeRevealProgress = 0; // Dâng bánh kem chi tiết từ dưới lên trên
+      let lampNightProgress = 0;  // 0: nền hồng sáng (tắt đèn), 1: nền đêm hồng tím ấm (bật đèn)
       let portalDiscAlpha = 0;
-      let gatherStage = 0; // 0: mới hiện đĩa xoáy dưới, 1: hạt bay lên tụ thành bánh kem
+      let gatherStage = 0;
+      let gatherStage1Start = 0;
+      let lastFrameTime = 0;
 
       // Góc xoay bánh & góc quay quỹ đạo ảnh
       let cakeRotation = 0;
@@ -1941,6 +2597,72 @@
         '1797488480781_1933865228513274813_6659200369553248513_49fc85cb5af4e34222470f61231422db.jpg',
       ];
 
+      // Vẽ sẵn khung ảnh Polaroid 1 lần lên offscreen canvas (loại bỏ hoàn toàn shadowBlur/clip mỗi frame -> 60FPS mượt)
+      function buildPolaroidSprite(img) {
+        const pw = 160, ph = 200;
+        const pad = 10, botPad = 24;
+        const off = document.createElement('canvas');
+        off.width = pw;
+        off.height = ph;
+        const octx = off.getContext('2d');
+
+        // Đổ bóng mềm vẽ sẵn
+        octx.fillStyle = 'rgba(95, 22, 54, 0.22)';
+        octx.beginPath();
+        octx.roundRect(6, 10, pw - 12, ph - 12, 16);
+        octx.fill();
+
+        const fg = octx.createLinearGradient(4, 4, pw - 4, ph - 4);
+        fg.addColorStop(0, '#fffefb');
+        fg.addColorStop(1, '#fff0f6');
+        octx.fillStyle = fg;
+        octx.beginPath();
+        octx.roundRect(4, 4, pw - 8, ph - 12, 15);
+        octx.fill();
+
+        octx.lineWidth = 2.2;
+        octx.strokeStyle = 'rgba(232, 186, 135, 0.9)';
+        octx.stroke();
+
+        const ix = 4 + pad;
+        const iy = 4 + pad;
+        const iw = pw - 8 - pad * 2;
+        const ih = ph - 12 - pad - botPad;
+
+        octx.save();
+        octx.beginPath();
+        octx.roundRect(ix, iy, iw, ih, 10);
+        octx.clip();
+
+        const nw = img.naturalWidth;
+        const nh = img.naturalHeight;
+        const imgRatio = nw / nh;
+        const boxRatio = iw / ih;
+        let sx = 0, sy = 0, sw = nw, sh = nh;
+        if (imgRatio > boxRatio) {
+          sw = nh * boxRatio;
+          sx = (nw - sw) * 0.5;
+        } else {
+          sh = nw / boxRatio;
+          sy = (nh - sh) * 0.24;
+        }
+        octx.drawImage(img, sx, sy, sw, sh, ix, iy, iw, ih);
+
+        const gloss = octx.createLinearGradient(ix, iy, ix + iw * 0.85, iy + ih * 0.6);
+        gloss.addColorStop(0, 'rgba(255, 255, 255, 0.26)');
+        gloss.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+        octx.fillStyle = gloss;
+        octx.fillRect(ix, iy, iw, ih);
+        octx.restore();
+
+        octx.fillStyle = '#e592b0';
+        octx.font = '700 13px Quicksand, sans-serif';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillText('✦', pw / 2, iy + ih + botPad * 0.52);
+        return off;
+      }
+
       const orbitPhotos = ORBIT_PHOTO_URLS.map((src, idx) => {
         const img = new Image();
         img.src = src;
@@ -1949,15 +2671,74 @@
           src,
           img,
           loaded: false,
+          polaroidCanvas: null,
           hoverBoost: 0,
-          hitBox: null
+          hitBox: null,
+          // Thông số quỹ đạo đàn ảnh bay từ sâu ra màn hình (kiểu đàn ong mềm mại)
+          swarmDelay: idx * 0.11,
+          swarmSpreadAngle: (idx / ORBIT_PHOTO_URLS.length) * Math.PI * 2 + (idx % 2 === 0 ? 0.35 : -0.25),
+          swarmWobbleFreq: 3.0 + (idx % 4) * 0.65,
+          swarmWobbleAmp: 22 + (idx % 3) * 14,
+          swarmArcY: -90 + ((idx * 37) % 180)
         };
       });
       orbitPhotos.forEach(item => {
-        item.img.onload = () => { item.loaded = true; };
+        item.img.onload = () => {
+          item.loaded = true;
+          item.polaroidCanvas = buildPolaroidSprite(item.img);
+        };
       });
 
-      const PARTICLE_COUNT = 5400;
+      // Cân bằng số hạt theo thiết bị để siêu mượt 60FPS
+      const PARTICLE_COUNT = window.innerWidth < 640 ? 2200 : 3200;
+
+      // Pre-render sprite cánh hoa & hạt tụ để không bị giật lag khi vẽ hàng nghìn hạt
+      const SpriteCache = (() => {
+        const make = (size, drawFn) => {
+          const c = document.createElement('canvas');
+          c.width = c.height = size;
+          drawFn(c.getContext('2d'), size);
+          return c;
+        };
+        const petalColors = ['#ff80b5', '#ffb3d9', '#ffd6e8', '#ffe082', '#d7b2ff', '#ff5c93'];
+        const petals = petalColors.map(col => make(20, (c, s) => {
+          c.translate(s / 2, s / 2);
+          c.fillStyle = col;
+          c.beginPath();
+          c.ellipse(0, 0, s * 0.42, s * 0.22, 0.35, 0, Math.PI * 2);
+          c.fill();
+        }));
+        const blossom = make(26, (c, s) => {
+          c.translate(s / 2, s / 2);
+          c.fillStyle = '#ffb3d1';
+          for (let k = 0; k < 5; k++) {
+            c.save();
+            c.rotate((k * Math.PI * 2) / 5);
+            c.beginPath();
+            c.ellipse(0, -s * 0.24, s * 0.14, s * 0.23, 0, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          }
+          c.fillStyle = '#ffe599';
+          c.beginPath();
+          c.arc(0, 0, s * 0.1, 0, Math.PI * 2);
+          c.fill();
+        });
+        const snowflake = make(20, (c, s) => {
+          c.translate(s / 2, s / 2);
+          c.strokeStyle = '#ffffff';
+          c.lineWidth = 1.6;
+          for (let a = 0; a < 3; a++) {
+            const ang = (a * Math.PI) / 3;
+            c.beginPath();
+            c.moveTo(Math.cos(ang) * -7, Math.sin(ang) * -7);
+            c.lineTo(Math.cos(ang) * 7, Math.sin(ang) * 7);
+            c.stroke();
+          }
+        });
+        return { petals, blossom, snowflake };
+      })();
+
       let particles = [];
       let portalDiscParticles = [];
       let spaceStars = [];
@@ -1976,7 +2757,7 @@
         if (phase === 'intro_cluster' || phase === 'countdown' || phase === 'text_seq') {
           return height * 0.50;
         }
-        return height * 0.605;
+        return width < 640 ? height * 0.555 : height * 0.545;
       }
 
       function resize() {
@@ -2156,106 +2937,119 @@
       }
 
       /* VẼ MỘT BỨC ẢNH TRONG QUỸ ĐẠO (LUÔN HƯỚNG MẶT RA NGƯỜI XEM) */
-      function drawSingleOrbitPhoto(item, now) {
-        const { proj, alpha, photo } = item;
-        const hoverScale = 1 + photo.hoverBoost * 0.14;
+      /* VẼ MỘT BỨC ẢNH QUỸ ĐẠO (DÙNG SPRITE VẼ SẴN -> SIÊU MƯỢT, KHÔNG GIẬT LAG) */
+      function drawSingleOrbitPhoto(item) {
+        const { proj, alpha, photo, scaleBoost = 1 } = item;
+        const hoverScale = (1 + photo.hoverBoost * 0.16) * scaleBoost;
 
-        const baseW = width < 640 ? 64 : 84;
-        const baseH = width < 640 ? 80 : 104;
-        const w = baseW * proj.scale * hoverScale;
-        const h = baseH * proj.scale * hoverScale;
-        const pad = Math.max(3.5, 5.5 * proj.scale);
-        const bottomPad = Math.max(8, 13 * proj.scale);
-        const frameW = w + pad * 2;
-        const frameH = h + pad + bottomPad;
+        const baseW = width < 640 ? 50 : 64;
+        const baseH = width < 640 ? 63 : 80;
+        const frameW = baseW * proj.scale * hoverScale;
+        const frameH = baseH * proj.scale * hoverScale;
         const x = proj.x - frameW / 2;
         const y = proj.y - frameH / 2;
-        const radius = Math.max(6, 10 * proj.scale);
 
-        photo.hitBox = {
+        photo.hitBox = (phase === 'cake' || phase === 'blown') ? {
           x, y, w: frameW, h: frameH,
           z: proj.z,
           cx: proj.x, cy: proj.y
-        };
+        } : null;
 
         ctx.save();
         ctx.globalAlpha = alpha;
-
-        ctx.shadowColor = photo.hoverBoost > 0.1
-          ? 'rgba(255, 85, 145, 0.55)'
-          : 'rgba(130, 38, 76, 0.28)';
-        ctx.shadowBlur = (14 + photo.hoverBoost * 14) * proj.scale;
-        ctx.shadowOffsetY = 6 * proj.scale;
-
-        const frameGrad = ctx.createLinearGradient(x, y, x + frameW, y + frameH);
-        frameGrad.addColorStop(0, '#fffefb');
-        frameGrad.addColorStop(1, '#fff1f6');
-        ctx.fillStyle = frameGrad;
-        ctx.beginPath();
-        ctx.roundRect(x, y, frameW, frameH, radius);
-        ctx.fill();
-
-        ctx.shadowColor = 'transparent';
-        ctx.lineWidth = (photo.hoverBoost > 0.1 ? 2.2 : 1.4) * Math.max(0.7, proj.scale);
-        ctx.strokeStyle = photo.hoverBoost > 0.1 ? '#ff70a6' : 'rgba(232, 186, 135, 0.85)';
-        ctx.stroke();
-
-        const ix = x + pad;
-        const iy = y + pad;
-        const ir = Math.max(4, radius - 3);
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(ix, iy, w, h, ir);
-        ctx.clip();
-
-        if (photo.loaded && photo.img.naturalWidth > 0) {
-          const nw = photo.img.naturalWidth;
-          const nh = photo.img.naturalHeight;
-          const imgRatio = nw / nh;
-          const boxRatio = w / h;
-          let sx = 0, sy = 0, sw = nw, sh = nh;
-          if (imgRatio > boxRatio) {
-            sw = nh * boxRatio;
-            sx = (nw - sw) * 0.5;
-          } else {
-            sh = nw / boxRatio;
-            sy = (nh - sh) * 0.24;
+        if (photo.polaroidCanvas) {
+          ctx.drawImage(photo.polaroidCanvas, x, y, frameW, frameH);
+          if (photo.hoverBoost > 0.08) {
+            ctx.strokeStyle = `rgba(255, 112, 166, ${photo.hoverBoost * 0.9})`;
+            ctx.lineWidth = 2.4 * Math.max(0.7, proj.scale);
+            ctx.beginPath();
+            ctx.roundRect(x + 2, y + 2, frameW - 4, frameH - 6, 8 * proj.scale);
+            ctx.stroke();
           }
-          ctx.drawImage(photo.img, sx, sy, sw, sh, ix, iy, w, h);
         } else {
           ctx.fillStyle = '#ffe1ec';
-          ctx.fillRect(ix, iy, w, h);
+          ctx.beginPath();
+          ctx.roundRect(x, y, frameW, frameH, 8 * proj.scale);
+          ctx.fill();
         }
-
-        const gloss = ctx.createLinearGradient(ix, iy, ix + w * 0.8, iy + h * 0.6);
-        gloss.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
-        gloss.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = gloss;
-        ctx.fillRect(ix, iy, w, h);
-        ctx.restore();
-
-        const starY = iy + h + bottomPad * 0.52;
-        ctx.fillStyle = '#e592b0';
-        ctx.font = `${Math.max(7, Math.round(9 * proj.scale))}px Quicksand, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('✦', proj.x, starY);
-
         ctx.restore();
       }
 
-      /* TÍNH TOÁN VỊ TRÍ 10 ẢNH TRÊN QUỸ ĐẠO QUANH BÁNH KEM */
+      /* TÍNH QUỸ ĐẠO 20 ẢNH:
+         - Lúc bánh kem đang hiện ra (portal_gather): đàn ảnh bay từ sâu bên trong ra màn hình rồi lượn mượt về quỹ đạo
+         - Lúc hiện bánh kem (cake/blown): quỹ đạo hạ thấp ôm phần chân bánh, để lộ rõ 100% 3 tầng bánh kem! */
       function computeOrbitPhotos(now) {
+        const isMobile = width < 640;
+        const orbitRx = isMobile ? 268 : 378;
+        const orbitRz = isMobile ? 218 : 272;
+        const orbitTilt = 0.28;
+
+        // Giai đoạn bánh kem đang từ từ hiện ra: đàn ảnh bay từ trong sâu ra phía màn hình như đàn ong
+        if (phase === 'portal_gather' && gatherStage === 1) {
+          const elapsed = (now - gatherStage1Start) / 1000;
+          const back = [];
+          const front = [];
+
+          orbitPhotos.forEach((photo, idx) => {
+            photo.hitBox = null;
+            const localT = elapsed - photo.swarmDelay;
+            if (localT <= 0) return;
+
+            const dur = 2.65; // Tốc độ vừa phải: không chậm, không quá nhanh
+            const u = Math.min(1, localT / dur);
+
+            // Tọa độ đích trên quỹ đạo quanh chân bánh kem
+            const finalAngle = orbitAngle + (idx / orbitPhotos.length) * Math.PI * 2;
+            const destX = Math.cos(finalAngle) * orbitRx;
+            const destZ = Math.sin(finalAngle) * orbitRz;
+            const destY = 48 + Math.sin(finalAngle * 2) * 8;
+
+            let x, y, z, alpha, scaleBoost;
+            if (u < 0.56) {
+              // Pha 1: Bay từ sâu phía trong (z = +760) tỏa vút về phía trước màn hình như đàn ong
+              const p = u / 0.56;
+              const easeOut = 1 - Math.pow(1 - p, 2.4);
+              const spreadR = (isMobile ? 220 : 340) * easeOut;
+              const wobble = Math.sin(p * Math.PI * photo.swarmWobbleFreq) * photo.swarmWobbleAmp * (1 - p * 0.35);
+
+              x = Math.cos(photo.swarmSpreadAngle) * spreadR + wobble;
+              y = photo.swarmArcY * easeOut + Math.cos(p * Math.PI * 2.4 + idx) * 26;
+              z = 760 + (-320 - 760) * easeOut; // Bay từ sâu ra sát trước màn hình
+              alpha = Math.min(1, p * 2.4);
+              scaleBoost = 0.85 + 0.35 * Math.sin(p * Math.PI);
+            } else {
+              // Pha 2: Lượn vòng cực mượt nhập thẳng vào vị trí quỹ đạo quanh chân bánh
+              const p = (u - 0.56) / 0.44;
+              const easeInOut = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+              const midR = isMobile ? 220 : 340;
+              const midX = Math.cos(photo.swarmSpreadAngle) * midR;
+              const midY = photo.swarmArcY;
+              const midZ = -320;
+
+              x = midX + (destX - midX) * easeInOut + Math.sin(p * Math.PI) * (idx % 2 === 0 ? 36 : -36);
+              y = midY + (destY - midY) * easeInOut;
+              z = midZ + (destZ - midZ) * easeInOut;
+              alpha = 0.94;
+              scaleBoost = 1;
+            }
+
+            const proj = project3D(x, y, z, 0, orbitTilt);
+            if (proj.scale <= 0) return;
+
+            const item = { photo, proj, alpha, scaleBoost };
+            if (proj.z > 0) back.push(item);
+            else front.push(item);
+          });
+
+          back.sort((a, b) => b.proj.z - a.proj.z);
+          front.sort((a, b) => b.proj.z - a.proj.z);
+          return { back, front };
+        }
+
         if ((phase !== 'cake' && phase !== 'blown') || cakeSolidAlpha < 0.08) {
           orbitPhotos.forEach(p => { p.hitBox = null; });
           return { back: [], front: [] };
         }
-
-        const isMobile = width < 640;
-        const orbitRx = isMobile ? 268 : 342;
-        const orbitRz = isMobile ? 255 : 318;
-        const orbitTilt = 0.26;
-        const spreadFactor = Math.min(1, cakeSolidAlpha * 1.15);
 
         const back = [];
         const front = [];
@@ -2265,15 +3059,16 @@
           photo.hoverBoost += (targetHover - photo.hoverBoost) * 0.18;
 
           const angle = orbitAngle + (idx / orbitPhotos.length) * Math.PI * 2;
-          const x = Math.cos(angle) * orbitRx * spreadFactor;
-          const z = Math.sin(angle) * orbitRz * spreadFactor;
-          const y = -28 + Math.sin(angle + 0.6) * 44 + Math.sin(now * 0.0018 + idx) * 6;
+          const x = Math.cos(angle) * orbitRx;
+          const z = Math.sin(angle) * orbitRz;
+          // Hạ thấp trục Y xuống +48 (ôm sát dưới chân bánh) để bánh kem lộ trọn vẹn 100%
+          const y = 48 + Math.sin(angle * 2) * 8 + Math.sin(now * 0.0018 + idx) * 4;
 
           const proj = project3D(x, y, z, 0, orbitTilt);
-          const depthRatio = Math.max(0, Math.min(1, (320 - proj.z) / 640));
-          const alpha = cakeSolidAlpha * (0.76 + depthRatio * 0.24);
+          const depthRatio = Math.max(0, Math.min(1, (280 - proj.z) / 560));
+          const alpha = Math.min(1, cakeSolidAlpha * 1.1) * (0.78 + depthRatio * 0.22);
 
-          const item = { photo, proj, alpha };
+          const item = { photo, proj, alpha, scaleBoost: 1 };
           if (proj.z > 0) back.push(item);
           else front.push(item);
         });
@@ -2286,16 +3081,16 @@
       function drawOrbitRing(isFrontHalf, alpha) {
         if (alpha <= 0.08) return;
         const isMobile = width < 640;
-        const orbitRx = isMobile ? 268 : 342;
-        const orbitRz = isMobile ? 255 : 318;
-        const orbitTilt = 0.26;
-        const steps = 90;
+        const orbitRx = isMobile ? 268 : 378;
+        const orbitRz = isMobile ? 218 : 272;
+        const orbitTilt = 0.28;
+        const steps = 80;
 
         ctx.save();
         ctx.strokeStyle = isFrontHalf
-          ? `rgba(255, 210, 150, ${0.34 * alpha})`
+          ? `rgba(255, 214, 150, ${0.34 * alpha})`
           : `rgba(255, 195, 220, ${0.22 * alpha})`;
-        ctx.lineWidth = isFrontHalf ? 1.8 : 1.2;
+        ctx.lineWidth = isFrontHalf ? 1.7 : 1.1;
         ctx.setLineDash([5, 8]);
         ctx.beginPath();
         let started = false;
@@ -2303,7 +3098,7 @@
           const a = (i / steps) * Math.PI * 2;
           const x = Math.cos(a) * orbitRx;
           const z = Math.sin(a) * orbitRz;
-          const y = -28 + Math.sin(a + 0.6) * 44;
+          const y = 48 + Math.sin(a * 2) * 8;
           const p = project3D(x, y, z, 0, orbitTilt);
           const match = isFrontHalf ? p.z <= 0 : p.z > 0;
           if (match) {
