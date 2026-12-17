@@ -1413,7 +1413,7 @@
   <div id="photo-lightbox" class="photo-lightbox" aria-hidden="true">
     <div id="lightbox-frame" class="lightbox-frame">
       <img id="lightbox-img" src="" alt="Kỷ niệm cùng Thùy An" />
-      <div class="lightbox-ornament">✦ Sweet 18 Memories ✦</div>
+      <div class="lightbox-ornament">✦ Tủi 18 & THPT Nam Hà ✦</div>
     </div>
   </div>
 
@@ -2177,6 +2177,146 @@
           c.quadraticCurveTo(cx + i + Math.sin(i) * 3, (baseTopY + baseBotY) * 0.5, cx + i, baseBotY + 24);
           c.stroke();
         }
+        // Khắc laser chữ thư pháp "Thùy An" vòng vòng nhiều đường ôm cong theo đế gỗ
+        (() => {
+          const aw = 220;
+          const ah = 70;
+          const mx = aw / 2;
+          const art = document.createElement('canvas');
+          art.width = aw;
+          art.height = ah;
+          const ec = art.getContext('2d');
+
+          function drawEngravingDesign(color) {
+            ec.clearRect(0, 0, aw, ah);
+            ec.strokeStyle = color;
+            ec.fillStyle = color;
+            ec.lineCap = 'round';
+            ec.lineJoin = 'round';
+
+            // 1. Chữ "Thùy An" kiểu thư pháp mềm mại (tận dụng font Charm có sẵn dấu tiếng Việt)
+            ec.font = '700 32px "Charm", "Dancing Script", cursive';
+            ec.textAlign = 'center';
+            ec.textBaseline = 'middle';
+            ec.fillText('Thùy An', mx, 33);
+            ec.lineWidth = 0.55;
+            ec.strokeText('Thùy An', mx, 33);
+
+            // 2. Đường nét vòng vòng nhiều lớp đối xứng hai bên chữ
+            [-1, 1].forEach((dir) => {
+              // Đường xoắn chính nhiều vòng
+              ec.lineWidth = 1.5;
+              ec.beginPath();
+              ec.moveTo(mx + dir * 56, 38);
+              ec.bezierCurveTo(mx + dir * 72, 41, mx + dir * 92, 33, mx + dir * 94, 23);
+              ec.bezierCurveTo(mx + dir * 96, 15, mx + dir * 80, 15, mx + dir * 77, 23);
+              ec.bezierCurveTo(mx + dir * 74, 31, mx + dir * 88, 42, mx + dir * 100, 38);
+              ec.bezierCurveTo(mx + dir * 106, 36, mx + dir * 105, 29, mx + dir * 99, 31);
+              ec.stroke();
+
+              // Đường vòng phụ lồng phía dưới
+              ec.lineWidth = 0.95;
+              ec.beginPath();
+              ec.moveTo(mx + dir * 60, 43);
+              ec.bezierCurveTo(mx + dir * 76, 51, mx + dir * 97, 48, mx + dir * 95, 40);
+              ec.bezierCurveTo(mx + dir * 93, 33, mx + dir * 79, 36, mx + dir * 82, 43);
+              ec.stroke();
+
+              // Nét mảnh song song phía trên tạo cảm giác nhiều đường uốn lượn
+              ec.lineWidth = 0.8;
+              ec.beginPath();
+              ec.moveTo(mx + dir * 63, 34);
+              ec.bezierCurveTo(mx + dir * 77, 31, mx + dir * 89, 25, mx + dir * 87, 19);
+              ec.stroke();
+            });
+
+            // 3. Vòm hoa văn vòng mảnh phía trên chữ
+            ec.lineWidth = 1.05;
+            [-1, 1].forEach((dir) => {
+              ec.beginPath();
+              ec.moveTo(mx, 9);
+              ec.bezierCurveTo(mx + dir * 13, 3, mx + dir * 30, 4, mx + dir * 38, 10);
+              ec.bezierCurveTo(mx + dir * 42, 13, mx + dir * 37, 16, mx + dir * 33, 13);
+              ec.stroke();
+            });
+            ec.beginPath();
+            ec.moveTo(mx, 6.5);
+            ec.lineTo(mx + 2.5, 9);
+            ec.lineTo(mx, 11.5);
+            ec.lineTo(mx - 2.5, 9);
+            ec.closePath();
+            ec.fill();
+
+            // 4. Dải nét vòng vòng đan chéo nhiều đường phía dưới tên
+            ec.lineWidth = 1.5;
+            ec.beginPath();
+            ec.moveTo(42, 56);
+            ec.bezierCurveTo(36, 53, 39, 48, 46, 51);
+            ec.bezierCurveTo(60, 57, 86, 65, mx, 57);
+            ec.bezierCurveTo(134, 49, 160, 57, 174, 51);
+            ec.bezierCurveTo(181, 48, 184, 53, 178, 56);
+            ec.stroke();
+
+            ec.lineWidth = 1.0;
+            ec.beginPath();
+            ec.moveTo(50, 61);
+            ec.bezierCurveTo(72, 51, 92, 51, mx, 60);
+            ec.bezierCurveTo(128, 69, 148, 66, 170, 61);
+            ec.stroke();
+
+            ec.lineWidth = 0.85;
+            ec.beginPath();
+            ec.moveTo(64, 57);
+            ec.bezierCurveTo(84, 67, 98, 66, mx, 57);
+            ec.bezierCurveTo(122, 48, 136, 49, 156, 57);
+            ec.stroke();
+
+            // Chấm nhấn tinh tế ở giữa và 2 đầu
+            [[mx, 64.5, 1.5], [44, 59, 1.1], [176, 59, 1.1]].forEach(([dx, dy, r]) => {
+              ec.beginPath();
+              ec.arc(dx, dy, r, 0, Math.PI * 2);
+              ec.fill();
+            });
+          }
+
+          // Chiếu uốn cong toàn bộ chữ & hoa văn ôm sát mặt trụ tròn của đế gỗ
+          const projHalfW = 90;
+          const maxAngle = Math.asin(projHalfW / baseRx);
+          const getSx = (xOff) => {
+            const a = Math.asin(Math.max(-0.98, Math.min(0.98, xOff / baseRx)));
+            return ((a / maxAngle) * 0.5 + 0.5) * aw;
+          };
+
+          function projectCarvedLayer(color, offsetY, baseAlpha, compOp = 'source-over') {
+            drawEngravingDesign(color);
+            c.save();
+            c.globalCompositeOperation = compOp;
+            const step = 2;
+            for (let u = -projHalfW; u < projHalfW; u += step) {
+              const norm = u / baseRx;
+              const angle = Math.asin(Math.max(-0.98, Math.min(0.98, norm)));
+              const sx0 = getSx(u);
+              const sx1 = getSx(Math.min(projHalfW, u + step));
+              const sw = Math.max(0.5, sx1 - sx0);
+              const curveY = baseRy * Math.sqrt(Math.max(0, 1 - norm * norm));
+              const destY = (baseTopY + baseBotY) * 0.5 + curveY - ah * 0.5 + offsetY;
+              const edgeFade = 0.55 + 0.45 * Math.cos(angle);
+              c.globalAlpha = baseAlpha * edgeFade;
+              c.drawImage(art, sx0, 0, sw, ah, cx + u, destY, step + 0.5, ah);
+            }
+            c.restore();
+          }
+
+          // 3 lớp hiệu ứng KHẮC LÕM LASER LÊN GỖ (mép gỗ bắt sáng + bóng rãnh + lòng gỗ cháy nâu hòa vân)
+          projectCarvedLayer(
+            lit ? 'rgba(255, 244, 212, 0.95)' : 'rgba(255, 238, 206, 0.8)',
+            1.4,
+            lit ? 0.65 : 0.38
+          );
+          projectCarvedLayer('#291304', -0.9, 0.55);
+          projectCarvedLayer(lit ? '#4d2509' : '#3a1b06', 0, 0.9, 'multiply');
+          projectCarvedLayer(lit ? '#572b0c' : '#3d1d08', 0, 0.48);
+        })();
         c.restore();
 
         // Mặt trên đế gỗ
